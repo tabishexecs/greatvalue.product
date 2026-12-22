@@ -15,6 +15,8 @@ function showProducts(list){
   /* The featured pick is the one marked featured, or the first product if none is. */
   f=P.find(p=>p.featured)||P[0]||null;
   tabs=['All',...new Set(P.map(p=>p.cat))];
+  /* The footer lists the same categories as the tabs. */
+  $('footCats').innerHTML='<p class="mute">Categories</p>'+tabs.slice(1).map(c=>`<a href="#products" data-cat="${esc(c)}">${esc(c)}</a>`).join('');
   /* Marquee: the set is repeated twice so the loop has no seam. */
   const set=P.slice(0,8).map(p=>`<i>${p.img?`<img src="${esc(p.img)}" alt="">`:''}</i>`).join('');
   document.querySelectorAll('.thumbs').forEach(t=>t.innerHTML=`<div>${set+set}</div>`);
