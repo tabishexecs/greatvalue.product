@@ -1,0 +1,11 @@
+{
+  "name": "greatvalue-products",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:seed": "node --env-file=.env.local scripts/seed.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  }
+}

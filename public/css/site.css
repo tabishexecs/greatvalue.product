@@ -1,0 +1,148 @@
+/* Geist Pixel has no rupee sign, so Timeless Sans stays as the fallback for it. */
+@font-face{font-family:'Geist Pixel Square';src:url(/fonts/GeistPixel-Square.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'Timeless Sans';src:url(/fonts/TimelessSansVF.woff2) format('woff2');font-weight:300 800;font-display:swap}
+/* 12-column grid, 8px spacing steps, four type sizes (14, 16, 24, 40), two weights, no accent colour */
+:root{--bg:#f2f2f2;--ink:#111;--mute:#666;--rule:#ddd;--fill:#fff;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/24px 'Geist Pixel Square','Timeless Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:0;font-synthesis:none;font-variation-settings:'STYL' 100}
+input,button,select{letter-spacing:inherit}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit;background:none;border:0;border-radius:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1120px;margin:auto;padding-left:24px;padding-right:24px}
+.small{font-size:14px;line-height:20px;letter-spacing:.005em}
+.mute{color:var(--mute)}
+.ph{background:var(--fill);border-radius:16px;overflow:hidden}
+.ph img{width:100%;height:100%;padding:4%;object-fit:contain;display:block}
+.price{white-space:nowrap}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+header{position:sticky;top:0;z-index:10;background:var(--bg)}
+header .bar-top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"brand nav actions";align-items:center;gap:8px 16px;min-height:72px}
+header .brand{grid-area:brand;justify-self:start;display:flex}
+header nav{grid-area:nav;display:flex;gap:4px}
+header nav a{text-decoration:none;color:var(--mute);padding:4px 16px;border-radius:99px}
+header nav a:hover{color:var(--ink)}
+header nav a[aria-current]{background:#fff;color:var(--ink)}
+.actions{grid-area:actions;justify-self:end;display:flex;gap:8px}
+.actions button{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--mute)}
+.actions button:hover{color:var(--ink)}
+/* Icons: Untitled UI (untitledui.com), 2px stroke on a 24px grid. */
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.actions svg{width:18px;height:18px}
+/* Icon motion on hover and keyboard focus, each matched to what the button does. */
+@media (prefers-reduced-motion:no-preference){
+  button>svg,.go>svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  #openSubmit:is(:hover,:focus-visible)>svg,#closeDlg:is(:hover,:focus-visible)>svg,#nudgeX:is(:hover,:focus-visible)>svg,#humanX:is(:hover,:focus-visible)>svg,#searchX:is(:hover,:focus-visible)>svg{transform:rotate(90deg)}
+  #openSearch:is(:hover,:focus-visible)>svg{transform:rotate(-12deg) scale(1.15)}
+  .go:is(:hover,:focus-visible)>svg{transform:translate(3px,-3px)}
+}
+dialog{margin:auto;border:0;border-radius:16px;padding:16px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--fill);color:var(--ink)}
+dialog::backdrop{background:#0006}
+#suggest{display:flex;flex-direction:column;gap:8px;text-align:center}
+#suggest .thumbs{margin-bottom:16px}
+#suggest h2{font-size:24px;line-height:32px;letter-spacing:-.01em}
+#suggest h2+p{margin-bottom:16px}
+#suggest input,#suggest textarea{width:100%;flex:none;font:inherit;color:inherit;background:var(--bg);border:1px solid transparent;border-radius:24px;padding:11px 15px;outline:none;text-align:left}
+#suggest textarea{border-radius:16px;resize:vertical}
+#suggest input:focus,#suggest textarea:focus{border-color:var(--ink)}
+#suggest .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:600}
+#suggest p:empty{display:none}
+#suggest .x{position:absolute;z-index:1;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
+#suggest .x svg{width:16px;height:16px}
+.feature{padding-top:32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;padding-bottom:80px}
+.feature .ph{grid-column:1/span 7;aspect-ratio:16/10}
+.feature article{grid-column:8/-1;margin-left:40px;align-self:end}
+.feature h2{font-size:24px;line-height:32px;letter-spacing:-.01em}
+.title{display:flex;align-items:center;gap:12px;margin:8px 0}
+.feature dl{margin-top:24px;border-top:1px solid var(--rule)}
+.feature dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.go{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
+.go svg{width:16px;height:16px}
+a.go:hover{color:var(--ink)}
+.title .go{background:var(--fill)}
+.item{position:relative}
+.item .go{position:absolute;top:12px;right:12px;background:var(--bg)}
+@media (max-width:760px){
+ header .bar-top{grid-template-columns:1fr auto;grid-template-areas:"brand actions" "nav nav";padding-top:8px;padding-bottom:8px}
+ header nav{justify-self:center}
+  .feature .ph,.feature article{grid-column:1/-1;margin-left:0}
+}
+
+#products{scroll-margin-top:72px}
+.page-title{display:none;font-size:24px;line-height:32px;letter-spacing:-.01em;padding:32px 0 16px}
+body.browse .page-title{display:block}
+body.browse #feature,header.searching~main .page-title{display:none}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--rule)}
+.tabs{display:flex;gap:24px;overflow-x:auto;min-width:0;max-width:100%}
+.tabs button{padding:12px 0;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
+.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+body{overflow-anchor:none}
+.searchwrap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
+.searching .searchwrap{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease}
+.searchwrap>div{overflow:hidden;min-height:0}
+.searchrow{display:flex;align-items:center;gap:8px;padding-top:2px;padding-bottom:14px}
+.searchbar{flex:1;min-width:0;height:48px}
+#searchX{flex:none;width:48px;height:48px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--mute)}
+#searchX:hover{color:var(--ink)}
+#searchX svg{width:18px;height:18px}
+.searchbar.pill:focus-within{box-shadow:0 0 0 1px #bbb}
+.searchbar input:focus-visible{outline:none}
+header.searching~main .bar{display:none}
+.searchbar svg{flex:none;width:18px;height:18px;color:var(--mute)}
+.searchbar input{height:100%}
+header.searching~main #products{scroll-margin-top:136px}
+@media (max-width:760px){header.searching~main #products{scroll-margin-top:172px}}
+@media (prefers-reduced-motion:reduce){.searchwrap,.searching .searchwrap{transition:none}}
+.searchbar input::-webkit-search-cancel-button{margin-right:12px;-webkit-appearance:none;width:16px;height:16px;cursor:pointer;background:var(--mute);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center/contain no-repeat}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:32px}
+.item .ph{aspect-ratio:1}
+/* For photos that fill their frame, so they sit at the same visual size as the rest. */
+.item .ph.inset img{padding:16%}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.item h3{font-size:16px;line-height:24px;font-weight:400}
+.item h3 a{text-decoration:none}
+.item h3 a[href]:hover{text-decoration:underline}
+.item p{margin-top:4px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The white card holds the photo and its details. */
+.item{min-width:0;background:var(--fill);border-radius:16px;padding-bottom:16px}
+.item .line,.item p{padding-left:16px;padding-right:16px}
+#empty{padding:48px 0}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.item .line{display:block}}
+@media (max-width:500px){.grid{grid-template-columns:minmax(0,1fr)}.item .line{display:flex}}
+
+.foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 24px;border-top:1px solid var(--rule);margin-top:96px;padding-top:48px;padding-bottom:32px;scroll-margin-top:72px}
+.sign{grid-column:span 5;max-width:380px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.sign .pill{align-self:stretch;margin-top:8px}
+.sign p:empty,.nudge p:empty{display:none}
+.links{grid-column:7/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;align-items:start}
+.links>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.links a,.links button{color:var(--ink);text-decoration:none;padding:0;font:inherit;text-align:left}
+.links a:hover,.links button:hover{text-decoration:underline}
+.legal{grid-column:1/-1;margin-top:16px}
+.pill{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:999px;padding:4px 4px 4px 16px}
+.pill:focus-within{box-shadow:0 0 0 1px var(--ink)}
+.pill input{flex:1;min-width:0;border:0;background:none;padding:6px 0;outline:none}
+.pill button{border-radius:999px;padding:6px 12px;font-weight:600}
+.nudge{position:fixed;right:16px;bottom:16px;z-index:20;width:min(344px,calc(100vw - 32px));background:var(--fill);border-radius:16px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.12)}
+.nudge[hidden]{display:none}
+.human h2{margin-bottom:4px}
+.human img{display:block}
+.nudge h2{font-size:16px;line-height:24px;margin-top:16px}
+.nudge .pill{background:var(--bg);margin-top:16px}
+.nudge #nmsg{margin-top:8px}
+.thumbs{overflow:hidden;flex:none}
+.thumbs div{display:flex;width:max-content;animation:marquee 24s linear infinite}
+.thumbs i{flex:none;width:72px;height:72px;margin-right:8px;border-radius:8px;background:var(--bg);overflow:hidden}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+#suggest .thumbs i{width:96px;height:96px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.thumbs div{animation:none}}
+.nudge .x{position:absolute;z-index:1;top:-12px;right:-4px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
+.nudge .x svg{width:16px;height:16px}
+@media (max-width:760px){.sign,.links{grid-column:1/-1}}
+@media (max-width:440px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}.nudge .thumbs{display:none}}
