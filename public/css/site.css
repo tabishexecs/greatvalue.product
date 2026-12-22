@@ -37,7 +37,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 /* Icon motion on hover and keyboard focus, each matched to what the button does. */
 @media (prefers-reduced-motion:no-preference){
   button>svg,.go>svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-  #openSubmit:is(:hover,:focus-visible)>svg,#closeDlg:is(:hover,:focus-visible)>svg,#nudgeX:is(:hover,:focus-visible)>svg,#humanX:is(:hover,:focus-visible)>svg,#searchX:is(:hover,:focus-visible)>svg{transform:rotate(90deg)}
+  #openSubmit:is(:hover,:focus-visible)>svg,#closeDlg:is(:hover,:focus-visible)>svg,#nudgeX:is(:hover,:focus-visible)>svg,#humanX:is(:hover,:focus-visible)>svg,#searchX:is(:hover,:focus-visible)>svg,#welcomeX:is(:hover,:focus-visible)>svg{transform:rotate(90deg)}
   #openSearch:is(:hover,:focus-visible)>svg{transform:rotate(-12deg) scale(1.15)}
   .go:is(:hover,:focus-visible)>svg{transform:translate(3px,-3px)}
 }
@@ -54,6 +54,19 @@ dialog::backdrop{background:#0006}
 #suggest p:empty{display:none}
 #suggest .x{position:absolute;z-index:1;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
 #suggest .x svg{width:16px;height:16px}
+/* Welcome: the first-visit window, styled like the suggest form. */
+.welcome{display:flex;flex-direction:column;gap:8px;text-align:center}
+.welcome .thumbs{margin-bottom:16px}
+.welcome h2{font-size:24px;line-height:32px;letter-spacing:-.01em}
+.welcome .points{list-style:none;text-align:left;margin:8px 0;border-top:1px solid var(--rule)}
+.welcome .points li{padding:12px 0;border-bottom:1px solid var(--rule)}
+.welcome .points b{font-weight:600}
+.welcome .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:600}
+.welcome .x{position:absolute;z-index:1;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
+.welcome .x svg{width:16px;height:16px}
+@media (prefers-reduced-motion:no-preference){#welcome[open]{animation:welcomeIn .35s cubic-bezier(.2,.8,.2,1)}#welcome[open]::backdrop{animation:fadeIn .35s ease}}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(12px)}}
+@keyframes fadeIn{from{opacity:0}}
 .feature{padding-top:32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;padding-bottom:80px}
 .feature .ph{grid-column:1/span 7;aspect-ratio:16/10}
 .feature article{grid-column:8/-1;margin-left:40px;align-self:end}
@@ -139,7 +152,7 @@ header.searching~main #products{scroll-margin-top:136px}
 .thumbs div{display:flex;width:max-content;animation:marquee 24s linear infinite}
 .thumbs i{flex:none;width:72px;height:72px;margin-right:8px;border-radius:8px;background:var(--bg);overflow:hidden}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-#suggest .thumbs i{width:96px;height:96px}
+#suggest .thumbs i,.welcome .thumbs i{width:96px;height:96px}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.thumbs div{animation:none}}
 .nudge .x{position:absolute;z-index:1;top:-12px;right:-4px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}

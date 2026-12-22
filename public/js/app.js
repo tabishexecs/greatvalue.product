@@ -141,6 +141,23 @@ $('openSearch').onclick=()=>{if(header.classList.contains('searching'))return cl
 $('q').onkeydown=e=>{if(e.key==='Escape'){closeSearch();$('openSearch').focus()}};
 $('openSubmit').onclick=()=>{$('sMsg').textContent='';$('dlg').showModal()};
 $('closeDlg').onclick=()=>$('dlg').close();
+/* Welcome window: shown once, on a first visit, after the products have loaded.
+   If the browser can't remember that it was seen, it isn't shown, so it never repeats. */
+function welcome(){
+  let seen=true;try{seen=localStorage.getItem('welcomed')==='1'}catch(e){}
+  if(seen||$('dlg').open)return;
+  try{localStorage.setItem('welcomed','1')}catch(e){return}
+  /* The "Picked by a person" card says the same thing, so it stays away for now. */
+  met=true;nudge();
+  $('welcome').showModal();
+  $('welcomeGo').focus({focusVisible:false});
+}
+$('welcomeX').onclick=$('welcomeGo').onclick=()=>$('welcome').close();
+/* A click on the dimmed area outside the window closes it too. */
+$('welcome').onclick=e=>{
+  const r=$('welcome').getBoundingClientRect();
+  if(e.target===$('welcome')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))$('welcome').close();
+};
 $('suggest').onsubmit=e=>{e.preventDefault();$('sMsg').textContent="Suggestions aren't connected yet, so nothing was sent."};
 async function start(){
   setPage(pageFromHash());
@@ -148,6 +165,7 @@ async function start(){
     const res=await fetch('/api/products');
     if(!res.ok)throw new Error(res.status);
     showProducts((await res.json()).map(fromApi));
+    welcome();
   }catch(e){
     loaded=true;draw();
     $('empty').textContent="Products couldn't load. Please refresh the page.";
