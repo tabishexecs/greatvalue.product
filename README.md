@@ -1,6 +1,6 @@
 # GreatValue.Products
 
-A short list of things worth what they cost, picked by a person. Hosted on Vercel; products live in a Neon Postgres database.
+A short list of things worth what they cost, picked by a person. Hosted on Vercel; products live in a Neon Postgres database and product photos in Vercel Blob.
 
 ## How it fits together
 
@@ -9,7 +9,7 @@ public/            The website, served as-is (no build step)
   index.html       Page structure
   css/site.css     All styles
   js/app.js        Search, tabs, cards; loads products from /api/products
-  fonts/  images/  Fonts, logo, and product photos (images/products/)
+  fonts/  images/  Fonts and logo
 api/products.js    Reads published products from the database
 db/schema.sql      The products table
 db/products.json   Starting product list, loaded by the seed script
@@ -29,12 +29,22 @@ Open the database from Vercel: **Storage → greatvalue-db → Open in Neon → 
 | `note` | One short line for the card, about 30 characters |
 | `why` | Longer text, shown when the product is featured |
 | `price_inr` | Price in rupees, whole number |
-| `image` | Photo path, e.g. `/images/products/trimax.jpg`. New photos go in `public/images/products/` |
+| `image` | Photo address from Vercel Blob (see below) |
 | `url` | Shop or affiliate link. Without one, the arrow is not clickable |
 | `image_inset` | Tick for tightly cropped photos, so they show a little smaller |
 | `featured` | The big pick at the top. Only one product can have it |
 | `position` | Order on the page, lowest first |
 | `published` | Untick to hide a product without deleting it |
+
+## Adding a photo
+
+Photos are kept in Vercel Blob (`greatvalue-images`), not in the code, so adding one needs no redeploy.
+
+1. In Vercel, open **Storage → greatvalue-images** and upload the photo, ideally into the `products/` folder.
+2. Copy the file's URL. It looks like `https://….public.blob.vercel-storage.com/products/name.jpg`.
+3. Paste it into the product's `image` column in Neon.
+
+Photos on a white or plain background look best, since cards are white.
 
 ## For developers
 

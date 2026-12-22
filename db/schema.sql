@@ -8,7 +8,7 @@ CREATE TABLE IF NOT EXISTS products (
   category     text        NOT NULL,                     -- becomes a tab: Desk, Kitchen, Carry...
   price_inr    integer     NOT NULL CHECK (price_inr >= 0),
   why          text,                                     -- longer text, shown on the featured pick
-  image        text,                                     -- e.g. "/images/products/mac-mini.jpg"
+  image        text,                                     -- photo address from Vercel Blob
   url          text,                                     -- shop or affiliate link
   image_inset  boolean     NOT NULL DEFAULT false,       -- true for tightly cropped photos
   featured     boolean     NOT NULL DEFAULT false,       -- the big pick at the top
