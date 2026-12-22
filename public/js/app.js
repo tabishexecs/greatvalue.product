@@ -144,9 +144,13 @@ $('closeDlg').onclick=()=>$('dlg').close();
 /* Welcome window: shown once, on a first visit, after the products have loaded.
    If the browser can't remember that it was seen, it isn't shown, so it never repeats. */
 function welcome(){
-  let seen=true;try{seen=localStorage.getItem('welcomed')==='1'}catch(e){}
-  if(seen||$('dlg').open)return;
-  try{localStorage.setItem('welcomed','1')}catch(e){return}
+  /* Adding ?welcome to the address always shows it, for checking how it looks. */
+  const preview=new URLSearchParams(location.search).has('welcome');
+  if(!preview){
+    let seen=true;try{seen=localStorage.getItem('welcomed')==='1'}catch(e){}
+    if(seen||$('dlg').open)return;
+    try{localStorage.setItem('welcomed','1')}catch(e){return}
+  }
   /* The "Picked by a person" card says the same thing, so it stays away for now. */
   met=true;nudge();
   $('welcome').showModal();
