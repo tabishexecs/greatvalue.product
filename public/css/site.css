@@ -55,6 +55,7 @@ dialog::backdrop{background:#0006}
 #suggest .x{position:absolute;z-index:1;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
 #suggest .x svg{width:16px;height:16px}
 /* Welcome: the first-visit window, styled like the suggest form. */
+#welcome{padding:24px;width:min(456px,calc(100vw - 32px))}
 .welcome{display:flex;flex-direction:column;gap:8px;text-align:center}
 .welcome .thumbs{margin-bottom:16px}
 .welcome h2{font-size:24px;line-height:32px;letter-spacing:-.01em}
