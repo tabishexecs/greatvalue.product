@@ -30,11 +30,15 @@ Open the database from Vercel: **Storage → greatvalue-db → Open in Neon → 
 | `why` | Longer text, shown when the product is featured |
 | `price_inr` | Price in rupees, whole number |
 | `image` | Photo address from Vercel Blob (see below) |
-| `url` | Shop or affiliate link. Without one, the arrow is not clickable |
+| `url` | **Required.** Shop or affiliate link, starting with `https://`. The arrow opens it in a new tab |
 | `image_inset` | Tick for tightly cropped photos, so they show a little smaller |
 | `featured` | The big pick at the top. Only one product can have it |
 | `position` | Order on the page, lowest first |
 | `published` | Untick to hide a product without deleting it |
+
+### Shop links are required
+
+The database won't save a product without a link that starts with `http://` or `https://`. Products added before this rule can stay without one, but the first time you edit such a product you'll need to add its link too. If Neon shows an error mentioning `products_url_required`, the link is missing or doesn't start with `https://`.
 
 ## Adding a photo
 

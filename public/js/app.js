@@ -2,10 +2,11 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const rs=n=>'₹'+n.toLocaleString('en-IN');
 const ph=p=>`<div class="ph${p.inset?' inset':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}</div>`;
-const link=p=>p.url?`href="${esc(p.url)}" target="_blank" rel="noopener"`:'';
+/* Shop links open in a new tab. "sponsored" tells search engines they may be affiliate links. */
+const link=p=>p.url?`href="${esc(p.url)}" target="_blank" rel="sponsored noopener"`:'';
 /* The arrow is a link when the product has a shop url, otherwise a plain mark. */
 const ARROW='<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H7m10 0v10"/></svg>';
-const go=p=>p.url?`<a class="go" ${link(p)} aria-label="View ${esc(p.name)} at shop">${ARROW}</a>`:`<span class="go" aria-hidden="true">${ARROW}</span>`;
+const go=p=>p.url?`<a class="go" ${link(p)} aria-label="View ${esc(p.name)} at shop (opens in a new tab)">${ARROW}</a>`:`<span class="go" aria-hidden="true">${ARROW}</span>`;
 /* Products come from the database through /api/products (see api/products.js). */
 let P=[],f=null,tabs=['All'],loaded=false;
 const fromApi=r=>({name:r.name,note:r.note,kind:r.kind,cat:r.category,price:r.price_inr,why:r.why,img:r.image,url:r.url,inset:r.image_inset,featured:r.featured});

@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS products (
   price_inr    integer     NOT NULL CHECK (price_inr >= 0),
   why          text,                                     -- longer text, shown on the featured pick
   image        text,                                     -- photo address from Vercel Blob
-  url          text,                                     -- shop or affiliate link
+  url          text,                                     -- shop or affiliate link (required, see below)
   image_inset  boolean     NOT NULL DEFAULT false,       -- true for tightly cropped photos
   featured     boolean     NOT NULL DEFAULT false,       -- the big pick at the top
   position     integer     NOT NULL DEFAULT 0,           -- lower numbers show first
@@ -17,6 +17,16 @@ CREATE TABLE IF NOT EXISTS products (
   created_at   timestamptz NOT NULL DEFAULT now(),
   updated_at   timestamptz NOT NULL DEFAULT now()
 );
+
+-- Every product needs a shop link starting with http:// or https://.
+-- NOT VALID: products added before this rule are let through until they are next edited.
+-- Once every product has a link, run: ALTER TABLE products VALIDATE CONSTRAINT products_url_required;
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'products_url_required') THEN
+    ALTER TABLE products ADD CONSTRAINT products_url_required
+      CHECK (url IS NOT NULL AND url ~ '^https?://\S+$') NOT VALID;
+  END IF;
+END $$;
 
 -- Only one product can be featured at a time.
 CREATE UNIQUE INDEX IF NOT EXISTS products_one_featured ON products (featured) WHERE featured;

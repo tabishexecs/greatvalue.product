@@ -27,8 +27,16 @@ const products = JSON.parse(await readFile(new URL('../db/products.json', import
 // Only adds products whose slug isn't in the table yet: edits made in Neon are never overwritten.
 // A product is only marked featured if nothing in the table is featured already.
 const [{ has_featured }] = await sql`SELECT exists(SELECT 1 FROM products WHERE featured) AS has_featured`;
+// Skip existing products up front: Postgres checks the link rule before it notices a duplicate slug.
+const existing = new Set((await sql`SELECT slug FROM products`).map(r => r.slug));
+const missing = products.filter(p => !existing.has(p.slug));
+const noLink = missing.filter(p => !/^https?:\/\/\S+$/.test(p.url || ''));
+if (noLink.length) {
+  console.error(`These products need a shop link (url) in db/products.json first: ${noLink.map(p => p.slug).join(', ')}`);
+  process.exit(1);
+}
 let added = 0;
-for (const p of products) {
+for (const p of missing) {
   const rows = await sql`
     INSERT INTO products (slug, name, note, kind, category, price_inr, why, image, url, image_inset, featured, position)
     VALUES (${p.slug}, ${p.name}, ${p.note}, ${p.kind}, ${p.category}, ${p.price_inr}, ${p.why},
