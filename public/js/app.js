@@ -44,6 +44,11 @@ document.addEventListener('click',e=>{
   if(a){e.preventDefault();openPage(a.getAttribute('href')==='#browse'?'browse':'home')}
 });
 addEventListener('popstate',()=>setPage(pageFromHash()));
+/* Newsletter in the menu glides down to the sign-up form instead of jumping. */
+document.querySelector('header nav a[href="#subscribe"]').addEventListener('click',e=>{
+  e.preventDefault();
+  $('subscribe').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+});
 function draw(){
   $('tabs').innerHTML=tabs.map(t=>`<button aria-pressed="${t===cat}" data-cat="${esc(t)}">${esc(t)}</button>`).join('');
   const q=$('q').value.trim().toLowerCase();
