@@ -42,20 +42,6 @@
     "position": 3
   },
   {
-    "slug": "reynolds-trimax",
-    "name": "Reynolds Trimax",
-    "note": "Refillable pen with smooth fluid ink",
-    "kind": "Roller pen",
-    "category": "Desk",
-    "price_inr": 60,
-    "why": "Smooth fluid ink in a pen you can refill, for very little money.",
-    "image": "/images/products/trimax.jpg",
-    "url": null,
-    "image_inset": true,
-    "featured": false,
-    "position": 4
-  },
-  {
     "slug": "casio-f-91w",
     "name": "Casio F-91W",
     "note": "Watch with long battery life",
