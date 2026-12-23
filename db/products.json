@@ -2,6 +2,7 @@
   {
     "slug": "mac-mini-m6",
     "name": "Mac mini M6",
+    "brand": "Apple",
     "note": "Small but capable desktop",
     "kind": "Desktop computer",
     "category": "Desk",
@@ -26,6 +27,7 @@
   {
     "slug": "macbook-neo",
     "name": "MacBook Neo",
+    "brand": "Apple",
     "note": "Apple's lowest-priced laptop",
     "kind": "Laptop",
     "category": "Desk",
@@ -50,6 +52,7 @@
   {
     "slug": "logitech-mx-master-4",
     "name": "Logitech MX Master 4",
+    "brand": "Logitech",
     "note": "Quiet, comfortable mouse with haptics",
     "kind": "Wireless mouse",
     "category": "Desk",
@@ -74,6 +77,7 @@
   {
     "slug": "casio-f-91w",
     "name": "Casio F-91W",
+    "brand": "Casio",
     "note": "Watch with long battery life",
     "kind": "Digital watch",
     "category": "Carry",
@@ -96,6 +100,7 @@
   {
     "slug": "hawkins-classic-3-l",
     "name": "Hawkins Classic 3 L",
+    "brand": "Hawkins",
     "note": "Cooker with easy-to-find spares",
     "kind": "Pressure cooker",
     "category": "Kitchen",
@@ -116,6 +121,7 @@
   {
     "slug": "pilot-v5",
     "name": "Pilot V5",
+    "brand": "Pilot",
     "note": "Smooth, fine-tipped pen",
     "kind": "Pen",
     "category": "Desk",
@@ -130,6 +136,7 @@
   {
     "slug": "hario-v60",
     "name": "Hario V60",
+    "brand": "Hario",
     "note": "Simple pour-over dripper",
     "kind": "Coffee dripper",
     "category": "Kitchen",
@@ -144,6 +151,7 @@
   {
     "slug": "victorinox-classic-sd",
     "name": "Victorinox Classic SD",
+    "brand": "Victorinox",
     "note": "Keyring knife with scissors",
     "kind": "Pocket knife",
     "category": "Carry",
@@ -158,6 +166,7 @@
   {
     "slug": "ikea-tertial",
     "name": "IKEA Tertial",
+    "brand": "IKEA",
     "note": "Adjustable work lamp",
     "kind": "Work lamp",
     "category": "Desk",
@@ -172,6 +181,7 @@
   {
     "slug": "lodge-10-25-in",
     "name": "Lodge 10.25 in",
+    "brand": "Lodge",
     "note": "Cast iron skillet that lasts",
     "kind": "Cast iron skillet",
     "category": "Kitchen",
@@ -186,6 +196,7 @@
   {
     "slug": "quechua-nh100",
     "name": "Quechua NH100",
+    "brand": "Quechua",
     "note": "Low-cost 10 L daypack",
     "kind": "10 L backpack",
     "category": "Carry",
@@ -200,6 +211,7 @@
   {
     "slug": "logitech-m331",
     "name": "Logitech M331",
+    "brand": "Logitech",
     "note": "Quiet wireless mouse",
     "kind": "Silent mouse",
     "category": "Desk",
@@ -214,6 +226,7 @@
   {
     "slug": "milton-thermosteel",
     "name": "Milton Thermosteel",
+    "brand": "Milton",
     "note": "1 L flask that keeps heat",
     "kind": "1 L flask",
     "category": "Kitchen",
@@ -228,6 +241,7 @@
   {
     "slug": "uniqlo-round-mini",
     "name": "Uniqlo Round Mini",
+    "brand": "Uniqlo",
     "note": "Roomy little shoulder bag",
     "kind": "Shoulder bag",
     "category": "Carry",
@@ -242,6 +256,7 @@
   {
     "slug": "lamy-safari",
     "name": "Lamy Safari",
+    "brand": "Lamy",
     "note": "Sturdy fountain pen",
     "kind": "Fountain pen",
     "category": "Desk",
@@ -256,6 +271,7 @@
   {
     "slug": "aeropress-original",
     "name": "AeroPress Original",
+    "brand": "AeroPress",
     "note": "Quick, easy-clean coffee",
     "kind": "Coffee maker",
     "category": "Kitchen",
@@ -270,6 +286,7 @@
   {
     "slug": "ikea-frakta",
     "name": "IKEA Frakta",
+    "brand": "IKEA",
     "note": "Big, tough carrier bag",
     "kind": "Carrier bag",
     "category": "Carry",
@@ -284,6 +301,7 @@
   {
     "slug": "xiaomi-20000-mah",
     "name": "Xiaomi 20000 mAh",
+    "brand": "Xiaomi",
     "note": "Several charges in one pack",
     "kind": "Power bank",
     "category": "Desk",
@@ -298,6 +316,7 @@
   {
     "slug": "amazon-kindle",
     "name": "Amazon Kindle",
+    "brand": "Amazon",
     "note": "E-reader for frequent readers",
     "kind": "E-reader",
     "category": "Desk",

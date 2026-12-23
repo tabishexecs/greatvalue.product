@@ -31,7 +31,8 @@ Open the database from Vercel: **Storage → greatvalue-db → Open in Neon → 
 | --- | --- |
 | `slug` | Short unique id, e.g. `lamy-safari` |
 | `name`, `kind`, `category` | Name, type (e.g. "Fountain pen"), and tab (Desk, Kitchen, Carry, or a new one) |
-| `note` | One short line for the card, about 30 characters |
+| `brand` | The maker, e.g. "Casio". Shown on the card above the name and price |
+| `note` | One short line, shown in the details window when there is no `why` |
 | `why` | Longer text, shown when the product is featured |
 | `price_inr` | Price in rupees, whole number |
 | `image` | Photo address from Vercel Blob (see below) |
