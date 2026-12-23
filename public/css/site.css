@@ -110,7 +110,7 @@ header.searching~main #products{scroll-margin-top:136px}
 @media (prefers-reduced-motion:reduce){.searchwrap,.searching .searchwrap{transition:none}}
 /* No built-in clear (×) button inside the search field. */
 .searchbar input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-top:32px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:32px}
 .item .ph{aspect-ratio:1}
 /* For photos that fill their frame, so they sit at the same visual size as the rest. */
 .item .ph.inset img{padding:16%}
@@ -126,7 +126,7 @@ header.searching~main #products{scroll-margin-top:136px}
 .item{font-size:14px;line-height:20px;min-width:0;background:var(--fill);border-radius:16px;padding-bottom:16px}
 .item .line,.item p{padding-left:16px;padding-right:16px}
 #empty{padding:48px 0}
-@media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.item .line{display:block}}
+@media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item .line{display:block}}
 @media (max-width:500px){.grid{grid-template-columns:minmax(0,1fr)}.item .line{display:flex}}
 
 .foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 24px;border-top:1px solid var(--rule);margin-top:96px;padding-top:48px;padding-bottom:32px;scroll-margin-top:72px}
