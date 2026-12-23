@@ -72,7 +72,7 @@ npx vercel link            # once, to connect this folder to the Vercel project
 npx vercel env pull .env.local
 npm run db:seed            # create the table and load db/products.json (safe to re-run)
 npx vercel dev             # run locally with the API
-npm run serve              # or: preview at localhost:3000 with sample products, no Vercel needed
+npm run serve              # or: preview at localhost:3000, reading the database (sample products if .env.local is missing)
 ```
 
 `npm run db:seed` only adds products whose `slug` isn't in the table yet. It never changes or deletes existing rows, so edits made in Neon are safe.

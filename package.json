@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "serve": "node scripts/serve.mjs",
+    "serve": "node --env-file-if-exists=.env.local scripts/serve.mjs",
     "db:seed": "node --env-file=.env.local scripts/seed.mjs"
   },
   "dependencies": {
