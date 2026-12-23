@@ -122,7 +122,6 @@ header.searching~main #products{scroll-margin-top:136px}
 .item .open{padding:0;text-align:left}
 .item .open::after{content:"";position:absolute;inset:0;border-radius:16px}
 .item .go{z-index:1}
-.item:hover .open{text-decoration:underline}
 .item p{margin-top:4px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* The white card holds the photo and its details. */
 .item{min-width:0;background:var(--fill);border-radius:16px;padding-bottom:16px}
