@@ -1,21 +1,19 @@
-/* Geist Pixel has no rupee sign, so Timeless Sans stays as the fallback for it. */
-@font-face{font-family:'Geist Pixel Square';src:url(/fonts/GeistPixel-Square.woff2) format('woff2');font-display:swap}
-@font-face{font-family:'Timeless Sans';src:url(/fonts/TimelessSansVF.woff2) format('woff2');font-weight:300 800;font-display:swap}
-/* 12-column grid, 8px spacing steps, four type sizes (14, 16, 24, 40), two weights, no accent colour */
+@font-face{font-family:'Geist';src:url(/fonts/Geist-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+/* 12-column grid, 8px spacing steps, three type sizes (14, 16, 24), three weights (400 text, 500 buttons, 550 headings), no accent colour */
 :root{--bg:#f2f2f2;--ink:#111;--mute:#666;--rule:#ddd;--fill:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 /* Always keep room for the scrollbar, so the page doesn't shift sideways when it gets short (e.g. no search results). */
 html{scrollbar-gutter:stable}
-body{background:var(--bg);color:var(--ink);font:400 16px/24px 'Geist Pixel Square','Timeless Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:0;font-synthesis:none;font-variation-settings:'STYL' 100}
+body{background:var(--bg);color:var(--ink);font:400 16px/24px 'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:0;font-synthesis:none}
 input,button,select{letter-spacing:inherit}
-h1,h2,h3{font-weight:600;text-wrap:balance}
+h1,h2,h3{font-weight:550;text-wrap:balance}
 p{text-wrap:pretty}
 a{color:inherit;text-underline-offset:4px}
 button,input,select{font:inherit;color:inherit;background:none;border:0;border-radius:0}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wrap{max-width:1120px;margin:auto;padding-left:24px;padding-right:24px}
-.small{font-size:14px;line-height:20px;letter-spacing:.005em}
+.small{font-size:14px;line-height:20px}
 .mute{color:var(--mute)}
 .ph{background:var(--fill);border-radius:16px;overflow:hidden}
 .ph img{width:100%;height:100%;padding:4%;object-fit:contain;display:block}
@@ -47,12 +45,12 @@ dialog{margin:auto;border:0;border-radius:16px;padding:16px;width:min(440px,calc
 dialog::backdrop{background:#0006}
 #suggest{display:flex;flex-direction:column;gap:8px;text-align:center}
 #suggest .thumbs{margin-bottom:16px}
-#suggest h2{font-size:24px;line-height:32px;letter-spacing:-.01em}
+#suggest h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
 #suggest h2+p{margin-bottom:16px}
 #suggest input,#suggest textarea{width:100%;flex:none;font:inherit;color:inherit;background:var(--bg);border:1px solid transparent;border-radius:24px;padding:11px 15px;outline:none;text-align:left}
 #suggest textarea{border-radius:16px;resize:vertical}
 #suggest input:focus,#suggest textarea:focus{border-color:var(--ink)}
-#suggest .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:600}
+#suggest .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:500}
 #suggest p:empty{display:none}
 #suggest .x{position:absolute;z-index:1;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
 #suggest .x svg{width:16px;height:16px}
@@ -60,9 +58,9 @@ dialog::backdrop{background:#0006}
 #welcome{padding:24px;width:min(456px,calc(100vw - 32px))}
 .welcome{display:flex;flex-direction:column;gap:8px;text-align:center}
 .welcome .thumbs{margin-bottom:16px}
-.welcome h2{font-size:24px;line-height:32px;letter-spacing:-.01em}
+.welcome h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
 .welcome h2+p{margin-bottom:8px}
-.welcome .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:600}
+.welcome .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:500}
 .welcome .x{position:absolute;z-index:1;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
 .welcome .x svg{width:16px;height:16px}
 @media (prefers-reduced-motion:no-preference){#welcome[open]{animation:welcomeIn .35s cubic-bezier(.2,.8,.2,1)}#welcome[open]::backdrop{animation:fadeIn .35s ease}}
@@ -71,7 +69,7 @@ dialog::backdrop{background:#0006}
 .feature{padding-top:32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;padding-bottom:80px}
 .feature .ph{grid-column:1/span 7;aspect-ratio:16/10}
 .feature article{grid-column:8/-1;margin-left:40px;align-self:end}
-.feature h2{font-size:24px;line-height:32px;letter-spacing:-.01em}
+.feature h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
 .title{display:flex;align-items:center;gap:12px;margin:8px 0}
 .feature dl{margin-top:24px;border-top:1px solid var(--rule)}
 .feature dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
@@ -88,7 +86,7 @@ a.go:hover{color:var(--ink)}
 }
 
 #products{scroll-margin-top:72px}
-.page-title{display:none;font-size:24px;line-height:32px;letter-spacing:-.01em;padding:32px 0 16px}
+.page-title{display:none;font-size:24px;line-height:32px;letter-spacing:-.02em;padding:32px 0 16px}
 body.browse .page-title{display:block}
 body.browse #feature,header.searching~main .page-title{display:none}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--rule)}
@@ -142,7 +140,7 @@ header.searching~main #products{scroll-margin-top:136px}
 .pill{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:999px;padding:4px 4px 4px 16px}
 .pill:focus-within{box-shadow:0 0 0 1px var(--ink)}
 .pill input{flex:1;min-width:0;border:0;background:none;padding:6px 0;outline:none}
-.pill button{border-radius:999px;padding:6px 12px;font-weight:600}
+.pill button{border-radius:999px;padding:6px 12px;font-weight:500}
 .nudge{position:fixed;right:16px;bottom:16px;z-index:20;width:min(344px,calc(100vw - 32px));background:var(--fill);border-radius:16px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.12)}
 .nudge[hidden]{display:none}
 .human h2{margin-bottom:4px}
