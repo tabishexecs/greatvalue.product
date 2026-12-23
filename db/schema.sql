@@ -18,6 +18,11 @@ CREATE TABLE IF NOT EXISTS products (
   updated_at   timestamptz NOT NULL DEFAULT now()
 );
 
+-- Specifications shown in the product details window, as [["Weight", "150 g"], ...].
+-- Typed in by hand from the maker's page; see README.md.
+ALTER TABLE products ADD COLUMN IF NOT EXISTS specs jsonb;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS specs_source text;   -- the page the specifications came from
+
 -- Every product needs a shop link starting with http:// or https://.
 -- NOT VALID: products added before this rule are let through until they are next edited.
 -- Once every product has a link, run: ALTER TABLE products VALIDATE CONSTRAINT products_url_required;

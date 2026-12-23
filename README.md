@@ -35,10 +35,24 @@ Open the database from Vercel: **Storage → greatvalue-db → Open in Neon → 
 | `featured` | The big pick at the top. Only one product can have it |
 | `position` | Order on the page, lowest first |
 | `published` | Untick to hide a product without deleting it |
+| `specs` | Specifications in the details window, as `[["Weight", "150 g"], ...]`. See [Adding specifications](#adding-specifications) |
+| `specs_source` | The maker's page the specifications came from |
 
 ### Shop links are required
 
 The database won't save a product without a link that starts with `http://` or `https://`. Products added before this rule can stay without one, but the first time you edit such a product you'll need to add its link too. If Neon shows an error mentioning `products_url_required`, the link is missing or doesn't start with `https://`.
+
+## Adding specifications
+
+Type them into the product's `specs` column in Neon, as a list of label and value pairs, 4 to 7 rows:
+
+```json
+[["Weight", "150 g"], ["Battery life", "Up to 70 days"], ["Warranty", "2 years"]]
+```
+
+Take the values from the maker's own page and put that page's address in `specs_source`, so they can be checked later. Products without specifications show placeholder rows (Dimensions, Weight, Material, Warranty) with a dash.
+
+In `db/products.json`, `npm run db:seed` only loads `specs` for products that also have a `specs_source`. Rows without one are samples for the local preview.
 
 ## Adding a photo
 

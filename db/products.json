@@ -11,7 +11,17 @@
     "url": null,
     "image_inset": false,
     "featured": true,
-    "position": 1
+    "position": 1,
+    "specs": [
+      ["Chip", "M6, 12-core CPU, 12-core GPU"],
+      ["Memory", "16 GB unified memory"],
+      ["Storage", "256 GB SSD"],
+      ["Ports", "3 × Thunderbolt 4, 2 × USB-C, HDMI, 2.5Gb Ethernet, headphone jack"],
+      ["Size", "12.7 × 12.7 × 4.97 cm"],
+      ["Weight", "0.67 kg"],
+      ["Wireless", "Wi-Fi 7, Bluetooth 6"]
+    ],
+    "specs_source": "https://www.apple.com/in/mac-mini/specs/"
   },
   {
     "slug": "macbook-neo",
@@ -25,7 +35,17 @@
     "url": null,
     "image_inset": true,
     "featured": false,
-    "position": 2
+    "position": 2,
+    "specs": [
+      ["Chip", "A18 Pro, 6-core CPU, 5-core GPU"],
+      ["Display", "13 in, 2408 × 1506, 500 nits"],
+      ["Memory", "8 GB unified memory"],
+      ["Storage", "256 GB SSD"],
+      ["Battery life", "Up to 16 hours video streaming"],
+      ["Weight", "1.23 kg"],
+      ["Ports", "2 × USB-C, headphone jack"]
+    ],
+    "specs_source": "https://www.apple.com/in/macbook-neo/specs/"
   },
   {
     "slug": "logitech-mx-master-4",
@@ -39,7 +59,17 @@
     "url": null,
     "image_inset": true,
     "featured": false,
-    "position": 3
+    "position": 3,
+    "specs": [
+      ["Connection", "Logi Bolt receiver, Bluetooth"],
+      ["Battery life", "Up to 70 days"],
+      ["Charging", "USB-C, 1 minute for 3 hours"],
+      ["Sensor", "8,000 DPI, works on glass"],
+      ["Size", "12.8 × 8.8 × 5.1 cm"],
+      ["Weight", "150 g"],
+      ["Warranty", "2 years"]
+    ],
+    "specs_source": "https://www.logitech.com/en-in/products/mice/mx-master-4-business.html"
   },
   {
     "slug": "casio-f-91w",
@@ -53,7 +83,15 @@
     "url": null,
     "image_inset": false,
     "featured": false,
-    "position": 5
+    "position": 5,
+    "specs": [
+      ["Case", "Resin, 38.2 × 35.2 × 8.5 mm"],
+      ["Strap", "Resin"],
+      ["Weight", "21 g"],
+      ["Battery", "CR2016, about 7 years"],
+      ["Water resistance", "Water resistant, no depth rating"]
+    ],
+    "specs_source": "https://www.shopcasio.shriro.com.au/products/f91w-1"
   },
   {
     "slug": "hawkins-classic-3-l",
@@ -67,7 +105,13 @@
     "url": null,
     "image_inset": false,
     "featured": false,
-    "position": 6
+    "position": 6,
+    "specs": [
+      ["Capacity", "3 L"],
+      ["Material", "Aluminium"],
+      ["Hob", "Gas"],
+      ["Warranty", "5 years"]
+    ]
   },
   {
     "slug": "pilot-v5",
@@ -263,6 +307,14 @@
     "url": null,
     "image_inset": false,
     "featured": false,
-    "position": 20
+    "position": 20,
+    "specs": [
+      ["Screen", "6 in, 300 ppi"],
+      ["Storage", "16 GB"],
+      ["Battery", "Up to 6 weeks"],
+      ["Weight", "158 g"],
+      ["Water resistance", "None"],
+      ["Warranty", "1 year"]
+    ]
   }
 ]
