@@ -34,12 +34,10 @@ header nav a[aria-current]{background:#fff;color:var(--ink)}
 /* Icons: Untitled UI (untitledui.com), 2px stroke on a 24px grid. */
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .actions svg{width:18px;height:18px}
-/* Icon motion on hover and keyboard focus, each matched to what the button does. */
+/* The product card's link arrow nudges toward the shop on hover and keyboard focus; no other icon moves. */
 @media (prefers-reduced-motion:no-preference){
-  button>svg,.go>svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-  #openSubmit:is(:hover,:focus-visible)>svg,#closeDlg:is(:hover,:focus-visible)>svg,#nudgeX:is(:hover,:focus-visible)>svg,#humanX:is(:hover,:focus-visible)>svg,#searchX:is(:hover,:focus-visible)>svg,#welcomeX:is(:hover,:focus-visible)>svg,#detailX:is(:hover,:focus-visible)>svg{transform:rotate(90deg)}
-  #openSearch:is(:hover,:focus-visible)>svg{transform:rotate(-12deg) scale(1.15)}
-  .go:is(:hover,:focus-visible)>svg{transform:translate(3px,-3px)}
+  .item .go>svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+  .item .go:is(:hover,:focus-visible)>svg{transform:translate(3px,-3px)}
 }
 dialog{margin:auto;border:0;border-radius:16px;padding:16px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--fill);color:var(--ink)}
 dialog::backdrop{background:#0006}
