@@ -1,27 +1,19 @@
+import {esc,rs,link,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,catsHTML,thumbsHTML} from './render.js';
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const rs=n=>'₹'+n.toLocaleString('en-IN');
-const ph=p=>`<div class="ph${p.inset?' inset':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}</div>`;
-/* Shop links open in a new tab. "sponsored" tells search engines they may be affiliate links. */
-const link=p=>p.url?`href="${esc(p.url)}" target="_blank" rel="sponsored noopener"`:'';
-/* The arrow is a link when the product has a shop url, otherwise a plain mark. */
-const ARROW='<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H7m10 0v10"/></svg>';
-const go=p=>p.url?`<a class="go" ${link(p)} aria-label="View ${esc(p.name)} at shop (opens in a new tab)">${ARROW}</a>`:`<span class="go" aria-hidden="true">${ARROW}</span>`;
-/* Products come from the database through /api/products (see api/products.js). */
+/* Products arrive inside the page (see lib/page.js), or else from /api/products (see api/products.js). */
 let P=[],f=null,tabs=['All'],loaded=false;
-const fromApi=r=>({slug:r.slug,specs:r.specs,name:r.name,note:r.note,kind:r.kind,cat:r.category,price:r.price_inr,why:r.why,img:r.image,url:r.url,inset:r.image_inset,featured:r.featured});
+/* Writes markup only when it differs from what the element already shows.
+   While priming, it only notes what the server already put there, so nothing is redrawn. */
+let priming=false;
+const put=(el,html)=>{if(!priming&&el._html!==html)el.innerHTML=html;el._html=html};
 function showProducts(list){
   P=list;loaded=true;
-  /* The featured pick is the one marked featured, or the first product if none is. */
-  f=P.find(p=>p.featured)||P[0]||null;
-  tabs=['All',...new Set(P.map(p=>p.cat))];
-  /* The footer lists the same categories as the tabs. */
-  $('footCats').innerHTML='<p class="mute">Categories</p>'+tabs.slice(1).map(c=>`<a href="#products" data-cat="${esc(c)}">${esc(c)}</a>`).join('');
-  /* Marquee: the set is repeated twice so the loop has no seam. */
-  const set=P.slice(0,8).map(p=>`<i>${p.img?`<img src="${esc(p.img)}" alt="">`:''}</i>`).join('');
-  document.querySelectorAll('.thumbs').forEach(t=>t.innerHTML=`<div>${set+set}</div>`);
-  $('feature').innerHTML=f?`${ph(f)}<article><p class="small mute">Featured pick (Not Sponsored)</p><div class="title"><h2>${esc(f.name)}</h2>${go(f)}</div><p class="mute">${esc(f.why)}</p>
-<dl><div><dt class="mute">Price</dt><dd class="price">${rs(f.price)}</dd></div><div><dt class="mute">Type</dt><dd>${esc(f.kind)}</dd></div></dl></article>`:'';
+  f=featuredOf(P);
+  tabs=tabsOf(P);
+  put($('footCats'),catsHTML(tabs));
+  const thumbs=thumbsHTML(P);
+  document.querySelectorAll('.thumbs').forEach(t=>put(t,thumbs));
+  put($('feature'),featureHTML(f));
   /* The page just grew, so recheck which menu item is current and which card shows. */
   draw();mark();nudge();
 }
@@ -52,12 +44,12 @@ document.querySelector('header nav a[href="#subscribe"]').addEventListener('clic
   $('subscribe').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 });
 function draw(){
-  $('tabs').innerHTML=tabs.map(t=>`<button aria-pressed="${t===cat}" data-cat="${esc(t)}">${esc(t)}</button>`).join('');
+  put($('tabs'),tabsHTML(tabs,cat));
   const q=$('q').value.trim().toLowerCase();
   const searching=!!document.querySelector('header.searching');
   const browsing=cat==='All'&&!q&&!searching&&page==='home';
-  const l=P.filter(p=>!(browsing&&p===f)&&(cat==='All'||p.cat===cat)&&(p.name+' '+p.kind).toLowerCase().includes(q));
-  $('grid').innerHTML=l.map(p=>`<article class="item">${ph(p)}${go(p)}<div class="line"><h3><button type="button" class="open" data-i="${P.indexOf(p)}" aria-haspopup="dialog">${esc(p.name)}</button></h3><span class="price">${rs(p.price)}</span></div><p class="small">${esc(p.note||p.why)}</p></article>`).join('');
+  const l=visible(P,f,{cat,q,browsing});
+  put($('grid'),cardsHTML(P,l));
   $('empty').hidden=!loaded||!!l.length;
 }
 /* A click anywhere on a card opens its details. The arrow still goes straight to the shop. */
@@ -191,6 +183,16 @@ $('welcome').onclick=e=>{
 };
 $('suggest').onsubmit=e=>{e.preventDefault();$('sMsg').textContent="Suggestions aren't connected yet, so nothing was sent."};
 async function start(){
+  /* Usually the server has already drawn the products into the page. The browser takes them from
+     there, notes what is on screen, and redraws only what differs (for example on #browse). */
+  const inPage=$('products-data');
+  if(inPage){
+    priming=true;
+    try{showProducts(JSON.parse(inPage.textContent).map(fromApi))}finally{priming=false}
+    setPage(pageFromHash());
+    welcome();
+    return;
+  }
   setPage(pageFromHash());
   try{
     const res=await fetch('/api/products');
