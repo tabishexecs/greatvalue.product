@@ -161,10 +161,11 @@ header.searching~main #products{scroll-margin-top:136px}
 @media (max-width:760px){.sign,.links{grid-column:1/-1}}
 @media (max-width:440px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}.nudge .thumbs{display:none}}
 
-/* Product details. Top: the photo beside the name, description and price.
+/* Product details. Top: the photo beside the name, description and the Buy button.
    Below: the specifications. */
 #detail{padding:0;width:min(720px,calc(100vw - 32px))}
-.detail{position:relative;padding:24px;max-height:calc(100dvh - 32px);overflow-y:auto}
+/* Text in the window is 14px, as on the product cards; the product name (24px) and description (15px) are larger. */
+.detail{font-size:14px;line-height:20px;position:relative;padding:24px;max-height:calc(100dvh - 32px);overflow-y:auto}
 .detail .x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--mute);display:grid;place-items:center}
 .detail .x:hover{color:var(--ink)}
 .detail .x svg{width:18px;height:18px}
@@ -175,15 +176,14 @@ header.searching~main #products{scroll-margin-top:136px}
 .sum .ph.inset img{padding:10%}
 .what .name{padding-right:48px}
 .what h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
-.what .name p{margin-top:8px}
-.what .name .price{margin-top:16px}
+.what .name p{margin-top:8px;font-size:15px;line-height:22px}
 .buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:auto;padding-top:24px}
 .shop{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font-weight:500;text-decoration:none}
 .shop svg{width:16px;height:16px}
 /* No shop link yet: the button shows where it will be, but does nothing. */
 .shop[aria-disabled]{background:var(--rule);color:var(--mute);cursor:default}
 /* Specifications: one row each, label on the left, value on the right, a line only between rows. */
-.specs{margin-top:24px}
+.specs{margin-top:32px}
 .specs div{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
 .specs div+div{border-top:1px solid #eee}
 .specs dt{color:var(--mute)}
@@ -198,7 +198,6 @@ header.searching~main #products{scroll-margin-top:136px}
   .what h2{align-self:center;padding-right:40px}
   .what .name p,.buy{grid-column:1/-1}
   .what .name p{margin-top:16px}
-  .what .name .price{margin-top:8px}
   .buy{margin-top:0;padding-top:16px}
   .shop{width:100%;justify-content:center}
 }
