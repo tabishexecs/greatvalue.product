@@ -115,14 +115,15 @@ header.searching~main #products{scroll-margin-top:136px}
 /* For photos that fill their frame, so they sit at the same visual size as the rest. */
 .item .ph.inset img{padding:16%}
 .line{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.item h3{font-size:16px;line-height:24px;font-weight:400}
+.item h3{font-size:inherit;line-height:inherit;font-weight:400}
 /* The name is a button stretched over the whole card, so a click anywhere opens the details. */
 .item .open{padding:0;text-align:left}
 .item .open::after{content:"";position:absolute;inset:0;border-radius:16px}
 .item .go{z-index:1}
-.item p{margin-top:4px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* The white card holds the photo and its details. */
-.item{min-width:0;background:var(--fill);border-radius:16px;padding-bottom:16px}
+.item p+.line{margin-top:4px}
+.item p{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* The white card holds the photo and its details, all set at 14px. */
+.item{font-size:14px;line-height:20px;min-width:0;background:var(--fill);border-radius:16px;padding-bottom:16px}
 .item .line,.item p{padding-left:16px;padding-right:16px}
 #empty{padding:48px 0}
 @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.item .line{display:block}}
