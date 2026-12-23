@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- The page template. lib/page.js fills each "@name" marker comment with products before sending it,
+     so visitors see them straight away. Served at / by api/page.js (see vercel.json). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -26,7 +28,7 @@
 </header>
 <dialog id="dlg" aria-labelledby="dlgTitle"><form id="suggest">
   <button type="button" class="x" id="closeDlg" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  <div class="thumbs" aria-hidden="true"></div>
+  <div class="thumbs" aria-hidden="true"><!--@thumbs--></div>
   <h2 id="dlgTitle">Suggest a product</h2>
   <p class="mute">Seen something worth its price? Send the link.</p>
   <input id="sLink" type="url" required placeholder="Product link" aria-label="Product link">
@@ -37,7 +39,7 @@
 <!-- Shown once, on a visitor's first visit. See welcome() in js/app.js. -->
 <dialog id="welcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeLead"><div class="welcome">
   <button type="button" class="x" id="welcomeX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  <div class="thumbs" aria-hidden="true"></div>
+  <div class="thumbs" aria-hidden="true"><!--@thumbs--></div>
   <h2 id="welcomeTitle">Great value for the price</h2>
   <p class="mute" id="welcomeLead">Every product here is picked because it gives great value for what it costs. No product is ever sponsored.</p>
   <button type="button" class="send" id="welcomeGo">Start browsing</button>
@@ -49,14 +51,14 @@
 </div></dialog>
 <main id="top">
 <h1 class="sr-only">GreatValue.Products</h1>
-<section class="wrap feature" id="feature"></section>
+<section class="wrap feature" id="feature"><!--@feature--></section>
 
 <section class="wrap" id="products">
   <h2 class="page-title" id="pageTitle">All products</h2>
   <div class="bar">
-    <div class="tabs" id="tabs" role="group" aria-label="Category"></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Category"><!--@tabs--></div>
   </div>
-  <div class="grid" id="grid"></div>
+  <div class="grid" id="grid"><!--@grid--></div>
   <p class="mute" id="empty" hidden>No products match. Try another word or category.</p>
 </section>
 </main>
@@ -70,7 +72,7 @@
   </div>
   <div class="links small">
     <div><p class="mute">Navigation</p><a href="#top">Discover</a><a href="#browse">Browse</a><button type="button" id="footSubmit">Suggest a product</button></div>
-    <div id="footCats"><p class="mute">Categories</p></div>
+    <div id="footCats"><!--@footCats--></div>
     <div><p class="mute">Brands</p><a href="#products" data-q="IKEA">IKEA</a><a href="#products" data-q="Casio">Casio</a><a href="#products" data-q="Lodge">Lodge</a><a href="#products" data-q="Hario">Hario</a><a href="#products" data-q="Lamy">Lamy</a></div>
   </div>
   <p class="small mute legal">© 2026 GreatValue.Products</p>
@@ -85,13 +87,14 @@
 
 <aside class="nudge" id="nudge" aria-label="Newsletter" hidden>
   <button type="button" class="x" id="nudgeX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  <div class="thumbs" aria-hidden="true"></div>
+  <div class="thumbs" aria-hidden="true"><!--@thumbs--></div>
   <h2>New finds by email</h2>
   <p class="small mute">Products worth what they cost.</p>
   <form class="pill" id="nform"><input type="email" required placeholder="name@email.com" aria-label="Email address"><button>Subscribe</button></form>
   <p class="small" id="nmsg" role="status"></p>
 </aside>
 
-<script src="/js/app.js" defer></script>
+<!--@data-->
+<script type="module" src="/js/app.js"></script>
 </body>
 </html>

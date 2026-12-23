@@ -1,7 +1,8 @@
 // Local preview server: `npm run serve`, then open http://localhost:3000.
-// Serves public/ as-is. /api/products comes from the database through the same code as the
-// live site (api/products.js) when DATABASE_URL is set in .env.local; it only reads, never writes.
-// Without it, the sample products in db/products.json are served instead, so the page still
+// Serves public/ as-is, and the home page with products drawn in, as on the live site.
+// Products come from the database through the same code as the live site (api/page.js,
+// api/products.js) when DATABASE_URL is set in .env.local; it only reads, never writes.
+// Without it, the sample products in db/products.json are used instead, so the page still
 // works on a computer with no database access.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
@@ -12,8 +13,11 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const pub = join(root, 'public');
 const products = join(root, 'db', 'products.json');
 const port = Number(process.env.PORT) || 3000;
-// Loaded only when there is a database to read: api/products.js connects as soon as it loads.
-const api = process.env.DATABASE_URL ? await import('../api/products.js') : null;
+// Loaded only when there is a database to read: lib/products.js connects as soon as it loads.
+const api = process.env.DATABASE_URL
+  ? { products: await import('../api/products.js'), page: await import('../api/page.js') }
+  : null;
+const { renderPage } = await import('../lib/page.js');
 
 const types = {
   '.html': 'text/html; charset=utf-8',
@@ -41,8 +45,13 @@ createServer(async (req, res) => {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (path === '/api/products') {
       if (!api) return send(200, await readFile(products), types['.json']);
-      const r = await api.GET();
+      const r = await api.products.GET();
       return send(r.status, await r.text(), types['.json']);
+    }
+    if (path === '/' || path === '/index.html') {
+      if (!api) return send(200, await renderPage(JSON.parse(await readFile(products, 'utf8'))), types['.html']);
+      const r = await api.page.GET();
+      return send(r.status, await r.text(), types['.html']);
     }
     let file = normalize(join(pub, path.endsWith('/') ? path + 'index.html' : path));
     // Never serve anything outside public/.

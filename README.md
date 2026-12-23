@@ -5,18 +5,23 @@ A short list of things worth what they cost, picked by a person. Hosted on Verce
 ## How it fits together
 
 ```
-public/            The website, served as-is (no build step)
-  index.html       Page structure
-  css/site.css     All styles
-  js/app.js        Search, tabs, cards; loads products from /api/products
-  fonts/  images/  Fonts and logo
-api/products.js    Reads published products from the database
-db/schema.sql      The products table
-db/products.json   Starting product list, loaded by the seed script
-scripts/seed.mjs   Creates the table and loads db/products.json
+templates/index.html  Page structure; products are filled in before it is sent
+public/               Served as-is (no build step)
+  css/site.css        All styles
+  js/render.js        Turns products into markup; used by both the server and the browser
+  js/app.js           Search, tabs, cards, windows
+  fonts/  images/     Fonts and logo
+api/page.js           The home page (/), with products already in it
+api/products.js       Published products as JSON, for when the page arrives without them
+lib/                  The database query and the page builder, shared by the two above
+db/schema.sql         The products table
+db/products.json      Starting product list, loaded by the seed script
+scripts/seed.mjs      Creates the table and loads db/products.json
 ```
 
-The database (`greatvalue-db`, Neon Free plan) was created through Vercel's Neon integration, so Vercel sets `DATABASE_URL` for the site automatically. The API response is cached for 5 minutes, so edits show up on the site within a few minutes.
+The home page is built on each request (and cached, see below), so visitors see products as soon as the page appears, without waiting for a second request. If the database can't be reached, the page is sent without products and the browser asks `/api/products` itself.
+
+The database (`greatvalue-db`, Neon Free plan) was created through Vercel's Neon integration, so Vercel sets `DATABASE_URL` for the site automatically. The page and the API response are cached for 5 minutes, so edits show up on the site within a few minutes.
 
 ## Editing products
 
