@@ -9,7 +9,7 @@ const ARROW='<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H7m10 0v10"/></svg>
 const go=p=>p.url?`<a class="go" ${link(p)} aria-label="View ${esc(p.name)} at shop (opens in a new tab)">${ARROW}</a>`:`<span class="go" aria-hidden="true">${ARROW}</span>`;
 /* Products come from the database through /api/products (see api/products.js). */
 let P=[],f=null,tabs=['All'],loaded=false;
-const fromApi=r=>({name:r.name,note:r.note,kind:r.kind,cat:r.category,price:r.price_inr,why:r.why,img:r.image,url:r.url,inset:r.image_inset,featured:r.featured});
+const fromApi=r=>({slug:r.slug,specs:r.specs,name:r.name,note:r.note,kind:r.kind,cat:r.category,price:r.price_inr,why:r.why,img:r.image,url:r.url,inset:r.image_inset,featured:r.featured});
 function showProducts(list){
   P=list;loaded=true;
   /* The featured pick is the one marked featured, or the first product if none is. */
@@ -57,9 +57,29 @@ function draw(){
   const searching=!!document.querySelector('header.searching');
   const browsing=cat==='All'&&!q&&!searching&&page==='home';
   const l=P.filter(p=>!(browsing&&p===f)&&(cat==='All'||p.cat===cat)&&(p.name+' '+p.kind).toLowerCase().includes(q));
-  $('grid').innerHTML=l.map(p=>`<article class="item">${ph(p)}${go(p)}<div class="line"><h3><a ${link(p)}>${esc(p.name)}</a></h3><span class="price">${rs(p.price)}</span></div><p class="small">${esc(p.note||p.why)}</p></article>`).join('');
+  $('grid').innerHTML=l.map(p=>`<article class="item">${ph(p)}${go(p)}<div class="line"><h3><button type="button" class="open" data-i="${P.indexOf(p)}" aria-haspopup="dialog">${esc(p.name)}</button></h3><span class="price">${rs(p.price)}</span></div><p class="small">${esc(p.note||p.why)}</p></article>`).join('');
   $('empty').hidden=!loaded||!!l.length;
 }
+/* A click anywhere on a card opens its details. The arrow still goes straight to the shop. */
+$('grid').onclick=e=>{const b=e.target.closest('.open');if(b)openProduct(P[b.dataset.i])};
+/* Specifications aren't in the database yet. Until they are, these rows show where they will go.
+   When they arrive, the API can send specs as [["Weight","1.2 kg"],...] and they replace the placeholders. */
+const SPEC_ROWS=['Dimensions','Weight','Material','Warranty'];
+function openProduct(p){
+  if(!p)return;
+  const specs=Array.isArray(p.specs)&&p.specs.length?p.specs:SPEC_ROWS.map(k=>[k,'—']);
+  $('detailBody').innerHTML=`<div class="sum">
+<div class="ph${p.inset?' inset':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}</div>
+<div class="what"><div class="name"><h2 id="detailTitle">${esc(p.name)}</h2><p class="mute">${esc(p.why||p.note||'')}</p><p class="price">${rs(p.price)}</p></div>
+<div class="buy">${p.url?`<a class="shop" ${link(p)}>Buy ${ARROW}</a>`:`<span class="shop" aria-disabled="true">Buy ${ARROW}</span>`}</div></div></div>
+<dl class="specs">${specs.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  $('detailBody').parentElement.scrollTop=0;
+  $('detail').showModal();
+  $('detailX').focus({focusVisible:false});
+}
+$('detailX').onclick=()=>$('detail').close();
+/* A click on the dimmed area outside the window closes it too. */
+$('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.cat;draw()}};
 $('q').oninput=draw;
 $('searchX').onclick=()=>{closeSearch();$('openSearch').focus()};

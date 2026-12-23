@@ -42,6 +42,11 @@
   <p class="mute" id="welcomeLead">Every product here is picked because it gives great value for what it costs. No product is ever sponsored.</p>
   <button type="button" class="send" id="welcomeGo">Start browsing</button>
 </div></dialog>
+<!-- Product details: opens when a product card is clicked. Filled in by openProduct() in js/app.js. -->
+<dialog id="detail" aria-labelledby="detailTitle"><div class="detail">
+  <button type="button" class="x" id="detailX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div id="detailBody"></div>
+</div></dialog>
 <main id="top">
 <h1 class="sr-only">GreatValue.Products</h1>
 <section class="wrap feature" id="feature"></section>
