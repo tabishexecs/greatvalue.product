@@ -35,12 +35,16 @@ if (noLink.length) {
   console.error(`These products need a shop link (url) in db/products.json first: ${noLink.map(p => p.slug).join(', ')}`);
   process.exit(1);
 }
+// Only specifications taken from a maker's page (they have a specs_source) go to the database.
+// Rows without one are samples for the local preview.
+const checkedSpecs = p => (p.specs_source && Array.isArray(p.specs) ? JSON.stringify(p.specs) : null);
 let added = 0;
 for (const p of missing) {
   const rows = await sql`
-    INSERT INTO products (slug, name, note, kind, category, price_inr, why, image, url, image_inset, featured, position)
+    INSERT INTO products (slug, name, note, kind, category, price_inr, why, image, url, image_inset, featured, position, specs, specs_source)
     VALUES (${p.slug}, ${p.name}, ${p.note}, ${p.kind}, ${p.category}, ${p.price_inr}, ${p.why},
-            ${p.image}, ${p.url}, ${p.image_inset}, ${p.featured && !has_featured}, ${p.position})
+            ${p.image}, ${p.url}, ${p.image_inset}, ${p.featured && !has_featured}, ${p.position},
+            ${checkedSpecs(p)}::jsonb, ${checkedSpecs(p) ? p.specs_source : null})
     ON CONFLICT (slug) DO NOTHING
     RETURNING slug`;
   added += rows.length;

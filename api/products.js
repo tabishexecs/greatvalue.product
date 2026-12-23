@@ -6,7 +6,7 @@ const sql = neon(process.env.DATABASE_URL);
 export async function GET() {
   try {
     const rows = await sql`
-      SELECT slug, name, note, kind, category, price_inr, why, image, url, image_inset, featured
+      SELECT slug, name, note, kind, category, price_inr, why, image, url, image_inset, featured, specs
       FROM products
       WHERE published
       ORDER BY featured DESC, position, name`;

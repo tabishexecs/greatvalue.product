@@ -37,7 +37,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 /* Icon motion on hover and keyboard focus, each matched to what the button does. */
 @media (prefers-reduced-motion:no-preference){
   button>svg,.go>svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
-  #openSubmit:is(:hover,:focus-visible)>svg,#closeDlg:is(:hover,:focus-visible)>svg,#nudgeX:is(:hover,:focus-visible)>svg,#humanX:is(:hover,:focus-visible)>svg,#searchX:is(:hover,:focus-visible)>svg,#welcomeX:is(:hover,:focus-visible)>svg{transform:rotate(90deg)}
+  #openSubmit:is(:hover,:focus-visible)>svg,#closeDlg:is(:hover,:focus-visible)>svg,#nudgeX:is(:hover,:focus-visible)>svg,#humanX:is(:hover,:focus-visible)>svg,#searchX:is(:hover,:focus-visible)>svg,#welcomeX:is(:hover,:focus-visible)>svg,#detailX:is(:hover,:focus-visible)>svg{transform:rotate(90deg)}
   #openSearch:is(:hover,:focus-visible)>svg{transform:rotate(-12deg) scale(1.15)}
   .go:is(:hover,:focus-visible)>svg{transform:translate(3px,-3px)}
 }
@@ -118,8 +118,11 @@ header.searching~main #products{scroll-margin-top:136px}
 .item .ph.inset img{padding:16%}
 .line{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
 .item h3{font-size:16px;line-height:24px;font-weight:400}
-.item h3 a{text-decoration:none}
-.item h3 a[href]:hover{text-decoration:underline}
+/* The name is a button stretched over the whole card, so a click anywhere opens the details. */
+.item .open{padding:0;text-align:left}
+.item .open::after{content:"";position:absolute;inset:0;border-radius:16px}
+.item .go{z-index:1}
+.item:hover .open{text-decoration:underline}
 .item p{margin-top:4px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* The white card holds the photo and its details. */
 .item{min-width:0;background:var(--fill);border-radius:16px;padding-bottom:16px}
@@ -159,3 +162,45 @@ header.searching~main #products{scroll-margin-top:136px}
 .nudge .x svg{width:16px;height:16px}
 @media (max-width:760px){.sign,.links{grid-column:1/-1}}
 @media (max-width:440px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}.nudge .thumbs{display:none}}
+
+/* Product details. Top: the photo beside the name, description and price.
+   Below: the specifications. */
+#detail{padding:0;width:min(720px,calc(100vw - 32px))}
+.detail{position:relative;padding:24px;max-height:calc(100dvh - 32px);overflow-y:auto}
+.detail .x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--mute);display:grid;place-items:center}
+.detail .x:hover{color:var(--ink)}
+.detail .x svg{width:18px;height:18px}
+.sum{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
+.sum .ph{background:var(--bg);border-radius:12px;aspect-ratio:1;align-self:start}
+/* The buy button sits on the photo's bottom edge, so the block reads as one unit. */
+.what{display:flex;flex-direction:column}
+.sum .ph.inset img{padding:10%}
+.what .name{padding-right:48px}
+.what h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
+.what .name p{margin-top:8px}
+.what .name .price{margin-top:16px}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:auto;padding-top:24px}
+.shop{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font-weight:500;text-decoration:none}
+.shop svg{width:16px;height:16px}
+/* No shop link yet: the button shows where it will be, but does nothing. */
+.shop[aria-disabled]{background:var(--rule);color:var(--mute);cursor:default}
+/* Specifications: one row each, label on the left, value on the right, a line only between rows. */
+.specs{margin-top:24px}
+.specs div{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
+.specs div+div{border-top:1px solid #eee}
+.specs dt{color:var(--mute)}
+.specs dd{text-align:right}
+@media (prefers-reduced-motion:no-preference){#detail[open]{animation:welcomeIn .35s cubic-bezier(.2,.8,.2,1)}#detail[open]::backdrop{animation:fadeIn .35s ease}}
+/* Narrow screens: a smaller photo. */
+@media (max-width:600px){
+  .detail{padding:16px}
+  /* The name sits beside the photo; the description and price run the full width below. */
+  .sum{grid-template-columns:96px minmax(0,1fr);gap:0 16px}
+  .what,.what .name{display:contents}
+  .what h2{align-self:center;padding-right:40px}
+  .what .name p,.buy{grid-column:1/-1}
+  .what .name p{margin-top:16px}
+  .what .name .price{margin-top:8px}
+  .buy{margin-top:0;padding-top:16px}
+  .shop{width:100%;justify-content:center}
+}
