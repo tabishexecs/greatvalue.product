@@ -27,7 +27,7 @@ function setPage(name){
 }
 function openPage(name){
   if(header.classList.contains('searching'))closeSearch();
-  [$('pageTitle'),document.querySelector('#products .bar')].forEach(e=>e.getAnimations().forEach(a=>a.finish()));
+  document.querySelector('#products .bar').getAnimations().forEach(a=>a.finish());
   cat='All';
   setPage(name);scrollTo(0,0);
   document.querySelector('main').animate([{opacity:0},{opacity:1}],{duration:250,easing:'ease'});
@@ -167,7 +167,6 @@ function setSearch(on){
   header.classList.toggle('searching',on);$('openSearch').setAttribute('aria-expanded',on);
   if(changed){
     showFeature(!on);
-    if(page!=='home')fold($('pageTitle'),!on,'block');
     fold(document.querySelector('#products .bar'),!on,'flex');
     nudge();
   }

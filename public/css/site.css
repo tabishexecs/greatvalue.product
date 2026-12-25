@@ -90,9 +90,11 @@ a.go:hover{color:var(--ink)}
 }
 
 #products{scroll-margin-top:72px}
-.page-title{display:none;font-size:24px;line-height:32px;letter-spacing:-.02em;padding:32px 0 16px}
-body.browse .page-title{display:block}
-body.browse #feature,header.searching~main .page-title{display:none}
+/* The catalogue page has no featured pick, so the products start a little below the header instead,
+   as the featured pick does on the home page. The space slides away while search is open. */
+body.browse #feature{display:none}
+#products{transition:padding-top .3s ease}
+body.browse header:not(.searching)~main #products{padding-top:32px}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--rule)}
 .tabs{display:flex;gap:24px;overflow-x:auto;min-width:0;max-width:100%}
 .tabs button{padding:12px 0;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap}
