@@ -22,5 +22,6 @@ export const tabsHTML=(tabs,cat)=>tabs.map(t=>`<button aria-pressed="${t===cat}"
 export const cardsHTML=(P,list)=>list.map(p=>`<article class="item">${ph(p)}${go(p)}${p.brand?`<p class="small">${esc(p.brand)}</p>`:''}<div class="line"><h3><button type="button" class="open" data-i="${P.indexOf(p)}" aria-haspopup="dialog">${esc(p.name)}</button></h3><span class="price">${rs(p.price)}</span></div></article>`).join('');
 /* The footer lists the same categories as the tabs. */
 export const catsHTML=tabs=>'<p class="mute">Categories</p>'+tabs.slice(1).map(c=>`<a href="#products" data-cat="${esc(c)}">${esc(c)}</a>`).join('');
-/* Marquee: the set is repeated twice so the loop has no seam. */
-export const thumbsHTML=P=>{const set=P.slice(0,8).map(p=>`<i>${p.img?`<img src="${esc(p.img)}" alt="">`:''}</i>`).join('');return `<div>${set+set}</div>`};
+/* Marquee: eight tiles, all with a photo (an empty tile looks broken). With fewer than eight photos they repeat to fill
+   the strip. The set is then repeated twice so the loop has no seam. */
+export const thumbsHTML=P=>{const pics=P.filter(p=>p.img);if(!pics.length)return '';const set=Array.from({length:8},(_,i)=>`<i><img src="${esc(pics[i%pics.length].img)}" alt=""></i>`).join('');return `<div>${set+set}</div>`};

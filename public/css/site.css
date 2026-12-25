@@ -163,7 +163,9 @@ header.searching~main #products{scroll-margin-top:136px}
 .thumbs{overflow:hidden;flex:none}
 .thumbs div{display:flex;width:max-content;animation:marquee 24s linear infinite}
 .thumbs i{flex:none;width:72px;height:72px;margin-right:8px;border-radius:8px;background:var(--bg);overflow:hidden}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+/* Each photo sits whole inside its tile with the same room on every side, so the strip looks even.
+   The product photos all fill most of their frame (85-100% of the longer side), so equal padding makes them read as one size. */
+.thumbs img{width:100%;height:100%;padding:12%;object-fit:contain;display:block}
 #suggest .thumbs i,.welcome .thumbs i{width:96px;height:96px}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.thumbs div{animation:none}}
