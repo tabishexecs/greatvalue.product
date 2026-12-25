@@ -120,5 +120,30 @@
       ["Water resistance", "Water resistant, no depth rating"]
     ],
     "specs_source": "https://www.shopcasio.shriro.com.au/products/f91w-1"
+  },
+  {
+    "slug": "casio-g-shock-mudmaster",
+    "name": "Casio G-Shock Mudmaster",
+    "brand": "Casio",
+    "note": "Tough watch with a compass",
+    "kind": "Analog-digital watch",
+    "category": "Carry",
+    "price_inr": 19995,
+    "why": "A shock- and mud-resistant watch with a compass and thermometer. Water resistant to 200 metres.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/casio-mudmaster-gg-1000.webp",
+    "url": "https://www.amazon.in/dp/B01FFIQFGY",
+    "image_inset": true,
+    "featured": false,
+    "position": 6,
+    "specs": [
+      ["Model", "GG-1000-1A3"],
+      ["Case", "Resin and stainless steel, 56.2 × 55.3 × 17.3 mm"],
+      ["Strap", "Resin"],
+      ["Weight", "94 g"],
+      ["Battery", "2 × SR927W, about 2 years"],
+      ["Water resistance", "200 m"],
+      ["Sensors", "Compass, thermometer"]
+    ],
+    "specs_source": "https://www.amazon.in/dp/B01FFIQFGY"
   }
 ]
