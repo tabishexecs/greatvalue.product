@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -562 820 709">
-  <!-- A heavy lowercase g (Switzer, weight 900), cut flat through its hook (the frame ends 147 units below the baseline), then a full stop. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 201 119">
+  <!-- An H with a round hole through its bar, turned on its side: a level block, a notch in each end and the hole in the middle. -->
   <defs>
-    <linearGradient id="black" gradientUnits="userSpaceOnUse" x1="90" y1="562" x2="790" y2="-147"><stop stop-color="#707070"/><stop offset="1" stop-color="#000"/></linearGradient>
+    <linearGradient id="black" gradientUnits="userSpaceOnUse" x1="20" y1="140" x2="181" y2="-21"><stop stop-color="#707070"/><stop offset="1" stop-color="#000"/></linearGradient>
   </defs>
-  <path fill="url(#black)" transform="scale(1 -1)" d="M245 1Q177 1 126 35Q75 69 47.5 132Q20 195 20 281Q20 415 82 488.5Q144 562 245 562Q330 562 378 489.5Q426 417 426 281Q426 146 376 73.5Q326 1 245 1ZM295 156Q333 156 352.5 188Q372 220 372 281Q372 343 352.5 375Q333 407 295 407Q258 407 238.5 375Q219 343 219 281Q219 220 238.5 188Q258 156 295 156ZM566 -19Q566 -89 533 -138.5Q500 -188 441.5 -214Q383 -240 307 -240Q199 -240 125 -192.5Q51 -145 37 -42H231Q234 -68 255 -81.5Q276 -95 304 -95Q334 -95 353 -80.5Q372 -66 372 -20V543H566ZM646 0V194H840V0Z"/>
+  <path fill="url(#black)" fill-rule="evenodd" d="M0 0H201V24.5L175.5 29C158.5 32 151 44.5 151 59.5S158.5 87 175.5 90L201 94.5V119H0V94.5L25.5 90C42.5 87 50 74.5 50 59.5S42.5 32 25.5 29L0 24.5ZM100.5 34a25.5 25.5 0 1 0 0 51a25.5 25.5 0 1 0 0-51Z"/>
 </svg>
