@@ -75,6 +75,30 @@
     "specs_source": "https://www.logitech.com/en-in/products/mice/mx-master-4-business.html"
   },
   {
+    "slug": "lamy-safari",
+    "name": "Lamy Safari",
+    "brand": "Lamy",
+    "note": "Light, refillable everyday pen",
+    "kind": "Fountain pen",
+    "category": "Carry",
+    "price_inr": 4600,
+    "why": "A light, sturdy fountain pen with a steel nib. It takes ink cartridges, or bottled ink with a converter sold separately.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/lamy-safari.webp",
+    "url": "https://www.lamy.com/en-in/p/lamy-safari-fountain-pen",
+    "image_inset": true,
+    "featured": false,
+    "position": 4,
+    "specs": [
+      ["Body", "ASA plastic"],
+      ["Nib", "Steel; EF, F, M, B or left-handed"],
+      ["Ink", "Lamy T 10 cartridge (1 blue included)"],
+      ["Converter", "Lamy Z 28, sold separately"],
+      ["Size", "14.4 × 1.2 × 1.2 cm"],
+      ["Weight", "16 g"]
+    ],
+    "specs_source": "https://www.lamy.com/en-in/p/lamy-safari-fountain-pen"
+  },
+  {
     "slug": "casio-f-91w",
     "name": "Casio F-91W",
     "brand": "Casio",
