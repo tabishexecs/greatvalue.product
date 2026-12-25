@@ -88,9 +88,16 @@ a.go:hover{color:var(--ink)}
 .title .go{background:var(--fill)}
 .item{position:relative}
 .item .go{position:absolute;top:12px;right:12px;background:var(--bg)}
+/* On phones the header stays on one row, with equal gaps either side of the tab pill. The page's side margins narrow to 16px, and the
+   tabs' padding gives way before those 16px gaps do: 343px is everything else in the row (margins, logo, search, gaps and the labels). */
+@media (max-width:520px){
+ .wrap{padding-left:16px;padding-right:16px}
+ header .bar-top{grid-template-columns:auto auto auto;justify-content:space-between;gap:0}
+ header nav{gap:0}
+ header nav a{font-size:14px;padding-left:clamp(4px,(100vw - 343px)/6,16px);padding-right:clamp(4px,(100vw - 343px)/6,16px)}
+}
+@media (max-width:340px){header nav a{font-size:12px}}
 @media (max-width:760px){
- header .bar-top{grid-template-columns:1fr auto;grid-template-areas:"brand actions" "nav nav";padding-top:8px;padding-bottom:8px}
- header nav{justify-self:center}
   .feature .ph,.feature article{grid-column:1/-1;margin-left:0}
 }
 
@@ -119,7 +126,6 @@ header.searching~main .bar{display:none}
 .searchbar svg{flex:none;width:18px;height:18px;color:var(--mute)}
 .searchbar input{height:100%}
 header.searching~main #products{scroll-margin-top:136px}
-@media (max-width:760px){header.searching~main #products{scroll-margin-top:172px}}
 @media (prefers-reduced-motion:reduce){.searchwrap,.searching .searchwrap{transition:none}}
 /* No built-in clear (×) button inside the search field. */
 .searchbar input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
