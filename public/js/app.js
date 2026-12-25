@@ -27,7 +27,7 @@ function setPage(name){
 }
 function openPage(name){
   if(header.classList.contains('searching'))closeSearch();
-  [$('pageTitle'),document.querySelector('#products .bar')].forEach(e=>e.getAnimations().forEach(a=>a.finish()));
+  document.querySelector('#products .bar').getAnimations().forEach(a=>a.finish());
   cat='All';
   setPage(name);scrollTo(0,0);
   document.querySelector('main').animate([{opacity:0},{opacity:1}],{duration:250,easing:'ease'});
@@ -118,8 +118,26 @@ const navLinks=[...document.querySelectorAll('header nav a')];
 function mark(){
   const sub=$('subscribe').getBoundingClientRect().top<innerHeight*.75;
   const i=sub?2:page==='browse'?1:0;
+  if(navLinks[i].hasAttribute('aria-current'))return;
   navLinks.forEach((a,n)=>n===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  slide(!settled);
 }
+/* The white pill slides and resizes to the current tab. "instant" places it without motion:
+   on load, and when the layout changes (resize, font swap), so it never drifts into place on its own. */
+const nav=document.querySelector('header nav'),thumb=nav.querySelector('.thumb');
+function slide(instant){
+  const a=navLinks.find(a=>a.hasAttribute('aria-current'));
+  if(!a)return;
+  if(instant)thumb.style.transition='none';
+  thumb.style.width=a.offsetWidth+'px';
+  thumb.style.transform=`translateX(${a.offsetLeft}px)`;
+  if(instant){thumb.offsetWidth;thumb.style.transition=''}
+}
+/* Changes while the page is still starting up (say, opening #browse directly) place the pill without motion too. */
+let settled=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{settled=true}));
+slide(true);nav.classList.add('slide');
+addEventListener('resize',()=>slide(true));
+document.fonts.ready.then(()=>slide(true));
 addEventListener('scroll',mark,{passive:true});
 const header=document.querySelector('header');
 /* The featured pick folds away while search is open. */
@@ -149,7 +167,6 @@ function setSearch(on){
   header.classList.toggle('searching',on);$('openSearch').setAttribute('aria-expanded',on);
   if(changed){
     showFeature(!on);
-    if(page!=='home')fold($('pageTitle'),!on,'block');
     fold(document.querySelector('#products .bar'),!on,'flex');
     nudge();
   }
