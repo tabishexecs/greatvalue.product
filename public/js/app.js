@@ -112,7 +112,6 @@ function nudge(){
 $('humanX').onclick=()=>{met=true;nudge()};
 $('nudgeX').onclick=()=>{closed=true;try{localStorage.setItem('nudgeClosed','1')}catch(e){}nudge()};
 addEventListener('scroll',nudge,{passive:true});
-$('footSubmit').onclick=()=>$('openSubmit').click();
 $('subscribe').addEventListener('click',e=>{const a=e.target.closest('a[data-cat],a[data-q]');if(!a)return;e.preventDefault();cat=a.dataset.cat||'All';$('q').value=a.dataset.q||'';setSearch(!!a.dataset.q);if(a.dataset.cat){const c=cat;openPage('browse');cat=c;draw()}else{draw();$('products').scrollIntoView()}});
 const navLinks=[...document.querySelectorAll('header nav a')];
 function mark(){
@@ -175,8 +174,6 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
 function closeSearch(){setSearch(false);$('q').value='';draw()}
 $('openSearch').onclick=()=>{if(header.classList.contains('searching'))return closeSearch();cat='All';setSearch(true);draw();scrollTo({top:0,behavior:'smooth'});$('q').focus({preventScroll:true})};
 $('q').onkeydown=e=>{if(e.key==='Escape'){closeSearch();$('openSearch').focus()}};
-$('openSubmit').onclick=()=>{$('sMsg').textContent='';$('dlg').showModal()};
-$('closeDlg').onclick=()=>$('dlg').close();
 /* Welcome window: shown once, on a first visit, after the products have loaded.
    If the browser can't remember that it was seen, it isn't shown, so it never repeats. */
 function welcome(){
@@ -184,7 +181,7 @@ function welcome(){
   const preview=new URLSearchParams(location.search).has('welcome');
   if(!preview){
     let seen=true;try{seen=localStorage.getItem('welcomed')==='1'}catch(e){}
-    if(seen||$('dlg').open)return;
+    if(seen)return;
     try{localStorage.setItem('welcomed','1')}catch(e){return}
   }
   /* The "Picked by a person" card says the same thing, so it stays away for now. */
@@ -198,7 +195,6 @@ $('welcome').onclick=e=>{
   const r=$('welcome').getBoundingClientRect();
   if(e.target===$('welcome')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))$('welcome').close();
 };
-$('suggest').onsubmit=e=>{e.preventDefault();$('sMsg').textContent="Suggestions aren't connected yet, so nothing was sent."};
 async function start(){
   /* Usually the server has already drawn the products into the page. The browser takes them from
      there, notes what is on screen, and redraws only what differs (for example on #browse). */
