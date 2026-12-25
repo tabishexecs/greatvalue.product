@@ -77,6 +77,8 @@ dialog::backdrop{background:#0006}
 .feature .ph{grid-column:1/span 7;aspect-ratio:16/10}
 .feature article{grid-column:8/-1;margin-left:40px;align-self:end}
 .feature h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
+.pick{display:flex;align-items:center;gap:4px;color:#b08a3e}
+.pick svg{flex:none;width:22px;height:22px}
 .title{display:flex;align-items:center;gap:12px;margin:8px 0}
 .feature dl{margin-top:24px;border-top:1px solid var(--rule)}
 .feature dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}

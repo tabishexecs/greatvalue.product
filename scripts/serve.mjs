@@ -5,6 +5,7 @@
 // Without it, the sample products in db/products.json are used instead, so the page still
 // works on a computer with no database access.
 import { createServer } from 'node:http';
+import { watch } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,6 +36,19 @@ const types = {
   '.txt': 'text/plain; charset=utf-8',
 };
 
+// Live reload, local only: each open page keeps a connection to /__reload. A change to the styles, images
+// or fonts sends it a message. A change to code or the template restarts the server instead (the
+// --watch-path folders in package.json), and the page reloads once it has reconnected.
+const open = new Set();
+let timer;
+watch(pub, { recursive: true }, (_, file) => {
+  if (file?.split(sep)[0] === 'js') return;
+  clearTimeout(timer); // one save can fire several events
+  timer = setTimeout(() => open.forEach((res) => res.write('data: reload\n\n')), 100);
+});
+const RELOAD = `<script>{let seen;const s=new EventSource('/__reload');s.onopen=()=>{if(seen)location.reload();seen=true};s.onmessage=()=>location.reload()}</script>`;
+const withReload = (html) => html.replace('</body>', () => RELOAD + '</body>');
+
 createServer(async (req, res) => {
   // No caching, so a refresh always shows the latest edits.
   const send = (status, body, type) => {
@@ -43,15 +57,22 @@ createServer(async (req, res) => {
   };
   try {
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+    if (path === '/__reload') {
+      res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store' });
+      res.write('retry: 300\n\n');
+      open.add(res);
+      res.on('close', () => open.delete(res));
+      return;
+    }
     if (path === '/api/products') {
       if (!api) return send(200, await readFile(products), types['.json']);
       const r = await api.products.GET();
       return send(r.status, await r.text(), types['.json']);
     }
     if (path === '/' || path === '/index.html') {
-      if (!api) return send(200, await renderPage(JSON.parse(await readFile(products, 'utf8'))), types['.html']);
+      if (!api) return send(200, withReload(await renderPage(JSON.parse(await readFile(products, 'utf8')))), types['.html']);
       const r = await api.page.GET();
-      return send(r.status, await r.text(), types['.html']);
+      return send(r.status, withReload(await r.text()), types['.html']);
     }
     let file = normalize(join(pub, path.endsWith('/') ? path + 'index.html' : path));
     // Never serve anything outside public/.

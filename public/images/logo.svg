@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="32 -552 856 652">
-  <!-- A heavy lowercase g (Geist, weight 900), cut flat through its hook (the frame ends 100 units below the baseline), then a full stop, spaced as the font sets it. -->
-  <path fill="#111" transform="scale(1 -1)" d="M323 -162Q233 -162 177.5 -143.0Q122 -124 92.0 -90.5Q62 -57 49 -14L247 0Q253 -19 269.5 -29.5Q286 -40 323 -40Q364 -40 386.0 -17.0Q408 6 408 60V99Q389 65 347.0 44.0Q305 23 253 23Q188 23 138.0 55.0Q88 87 60.0 146.0Q32 205 32 286Q32 364 60.0 424.0Q88 484 138.0 518.0Q188 552 253 552Q314 552 352.0 526.0Q390 500 412 458V540H604V64Q604 -14 567.5 -64.0Q531 -114 467.5 -138.0Q404 -162 323 -162ZM322 154Q363 154 386.5 189.0Q410 224 410 288Q410 330 399.5 360.0Q389 390 369.5 406.0Q350 422 322 422Q279 422 255.0 385.0Q231 348 231 288Q231 227 256.0 190.5Q281 154 322 154ZM692 0V180H888V0Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 -562 820 709">
+  <!-- A heavy lowercase g (Switzer, weight 900), cut flat through its hook (the frame ends 147 units below the baseline), then a full stop. -->
+  <defs>
+    <linearGradient id="black" gradientUnits="userSpaceOnUse" x1="90" y1="562" x2="790" y2="-147"><stop stop-color="#707070"/><stop offset="1" stop-color="#000"/></linearGradient>
+  </defs>
+  <path fill="url(#black)" transform="scale(1 -1)" d="M245 1Q177 1 126 35Q75 69 47.5 132Q20 195 20 281Q20 415 82 488.5Q144 562 245 562Q330 562 378 489.5Q426 417 426 281Q426 146 376 73.5Q326 1 245 1ZM295 156Q333 156 352.5 188Q372 220 372 281Q372 343 352.5 375Q333 407 295 407Q258 407 238.5 375Q219 343 219 281Q219 220 238.5 188Q258 156 295 156ZM566 -19Q566 -89 533 -138.5Q500 -188 441.5 -214Q383 -240 307 -240Q199 -240 125 -192.5Q51 -145 37 -42H231Q234 -68 255 -81.5Q276 -95 304 -95Q334 -95 353 -80.5Q372 -66 372 -20V543H566ZM646 0V194H840V0Z"/>
 </svg>
