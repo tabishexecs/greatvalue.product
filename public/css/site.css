@@ -1,10 +1,13 @@
-@font-face{font-family:'Geist';src:url(/fonts/Geist-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
-/* 12-column grid, 8px spacing steps, three type sizes (14, 16, 24), three weights (400 text, 500 buttons, 550 headings), no accent colour */
+/* Switzer is served from the site's Blob store, not from this repository: its licence forbids putting the file anywhere the public can download it (see README, Fonts).
+   It has no rupee sign, so Geist supplies just that one character; the browser fetches Geist only for it. */
+@font-face{font-family:'Switzer';src:url(https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/fonts/Switzer-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Geist';src:url(/fonts/Geist-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+20B9}
+/* 12-column grid, 8px spacing steps, three type sizes (14, 16, 24), three weights (400 text, 450 buttons, 550 headings), no accent colour */
 :root{--bg:#f2f2f2;--ink:#111;--mute:#666;--rule:#ddd;--fill:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 /* Always keep room for the scrollbar, so the page doesn't shift sideways when it gets short (e.g. no search results). */
 html{scrollbar-gutter:stable}
-body{background:var(--bg);color:var(--ink);font:400 16px/24px 'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:0;font-synthesis:none}
+body{background:var(--bg);color:var(--ink);font:400 16px/24px 'Switzer','Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:0;font-synthesis:none}
 input,button,select{letter-spacing:inherit}
 h1,h2,h3{font-weight:550;text-wrap:balance}
 p{text-wrap:pretty}
@@ -27,7 +30,7 @@ header .brand{grid-area:brand;justify-self:start;display:flex}
 /* Segmented tabs: the links sit on a grey track, and a raised white pill (the thumb) slides behind the current one.
    app.js moves the thumb and adds .slide; until then the current link draws its own pill, so there is always one. */
 header nav{grid-area:nav;position:relative;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(0,0,0,.05)}
-header nav a{position:relative;text-decoration:none;color:var(--mute);font-size:14px;line-height:20px;font-weight:500;padding:6px 16px;border-radius:99px;transition:color .3s}
+header nav a{position:relative;text-decoration:none;color:var(--mute);font-size:14px;line-height:20px;font-weight:450;padding:6px 16px;border-radius:99px;transition:color .3s}
 header nav a:hover{color:var(--ink)}
 header nav a[aria-current]{color:var(--ink)}
 header nav:not(.slide) a[aria-current],header nav .thumb{background:var(--fill);box-shadow:0 1px 3px rgba(0,0,0,.1),0 1px 1px rgba(0,0,0,.04)}
@@ -54,7 +57,7 @@ dialog::backdrop{background:#0006}
 #suggest input,#suggest textarea{width:100%;flex:none;font:inherit;color:inherit;background:var(--bg);border:1px solid transparent;border-radius:24px;padding:11px 15px;outline:none;text-align:left}
 #suggest textarea{border-radius:16px;resize:vertical}
 #suggest input:focus,#suggest textarea:focus{border-color:var(--ink)}
-#suggest .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:500}
+#suggest .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:450}
 #suggest p:empty{display:none}
 #suggest .x{position:absolute;z-index:1;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
 #suggest .x svg{width:16px;height:16px}
@@ -64,7 +67,7 @@ dialog::backdrop{background:#0006}
 .welcome .thumbs{margin-bottom:16px}
 .welcome h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
 .welcome h2+p{margin-bottom:8px}
-.welcome .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:500}
+.welcome .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:450}
 .welcome .x{position:absolute;z-index:1;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
 .welcome .x svg{width:16px;height:16px}
 @media (prefers-reduced-motion:no-preference){#welcome[open]{animation:welcomeIn .35s cubic-bezier(.2,.8,.2,1)}#welcome[open]::backdrop{animation:fadeIn .35s ease}}
@@ -149,7 +152,7 @@ header.searching~main #products{scroll-margin-top:136px}
 .pill{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:999px;padding:4px 4px 4px 16px}
 .pill:focus-within{box-shadow:0 0 0 1px var(--ink)}
 .pill input{flex:1;min-width:0;border:0;background:none;padding:6px 0;outline:none}
-.pill button{border-radius:999px;padding:6px 12px;font-weight:500}
+.pill button{border-radius:999px;padding:6px 12px;font-weight:450}
 .nudge{position:fixed;right:16px;bottom:16px;z-index:20;width:min(344px,calc(100vw - 32px));background:var(--fill);border-radius:16px;padding:16px;box-shadow:0 8px 32px rgba(0,0,0,.12)}
 .nudge[hidden]{display:none}
 .human h2{margin-bottom:4px}
@@ -186,7 +189,7 @@ header.searching~main #products{scroll-margin-top:136px}
 .what h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
 .what .name p{margin-top:8px;font-size:15px;line-height:22px}
 .buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:auto;padding-top:24px}
-.shop{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font-weight:500;text-decoration:none}
+.shop{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font-weight:450;text-decoration:none}
 .shop svg{width:16px;height:16px}
 /* No shop link yet: the button shows where it will be, but does nothing. */
 .shop[aria-disabled]{background:var(--rule);color:var(--mute);cursor:default}

@@ -85,5 +85,5 @@ npm run serve              # or: preview at localhost:3000, reading the database
 
 ## Fonts
 
-- Geist Pixel Square, © The Geist Pixel Project Authors, [SIL Open Font License 1.1](https://openfontlicense.org)
-- Timeless Sans, © Timeless Ventures Private Limited, [Timeless Free Font License](https://timeless.co/type/license)
+- Switzer, © Indian Type Foundry, [ITF Free Font License](https://www.fontshare.com/licenses/itf-ffl). The site's text font. The licence allows serving it on your own site but not putting the file anywhere the public can download it, and this repository is public. So the file lives in the Vercel Blob store (`https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/fonts/Switzer-Variable.woff2`) and **must not be committed here**. To replace it, download it from [Fontshare](https://www.fontshare.com/fonts/switzer) and upload it to the same path.
+- Geist, © Vercel, [SIL Open Font License 1.1](https://openfontlicense.org). In `public/fonts/`, used only for the rupee sign, which Switzer lacks. The `g.` logo is also drawn from Geist's lowercase g.
