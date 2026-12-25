@@ -139,6 +139,15 @@ addEventListener('resize',()=>slide(true));
 document.fonts.ready.then(()=>slide(true));
 addEventListener('scroll',mark,{passive:true});
 const header=document.querySelector('header');
+/* Hides the header on the way down and shows it on the way up. A turn counts only after 8px, so a shaky finger doesn't
+   make it flicker. The position is kept within the page, so the bounce at either end on iOS isn't read as a turn. */
+let turn=scrollY;
+addEventListener('scroll',()=>{
+  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),away=header.classList.contains('away');
+  if(y<=header.offsetHeight){header.classList.remove('away');turn=y}
+  else if(away?y>turn:y<turn)turn=y;
+  else if(Math.abs(y-turn)>=8){header.classList.toggle('away',!away);turn=y}
+},{passive:true});
 /* The featured pick folds away while search is open. */
 function showFeature(on){
   const s=$('feature');

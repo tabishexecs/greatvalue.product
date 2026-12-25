@@ -2,7 +2,7 @@
    It has no rupee sign, so Geist supplies just that one character; the browser fetches Geist only for it. */
 @font-face{font-family:'Switzer';src:url(https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/fonts/Switzer-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Geist';src:url(/fonts/Geist-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+20B9}
-/* 12-column grid, 8px spacing steps, three type sizes (14, 16, 24), three weights (400 text, 450 buttons, 550 headings), no accent colour */
+/* 12-column grid, 8px spacing steps, three type sizes (14, 16, 24; the header tabs alone are 15, on wider screens), three weights (400 text, 450 buttons, 550 headings), no accent colour */
 :root{--bg:#f2f2f2;--ink:#111;--mute:#666;--rule:#ddd;--fill:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 /* Always keep room for the scrollbar, so the page doesn't shift sideways when it gets short (e.g. no search results). */
@@ -24,21 +24,32 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-header{position:sticky;top:0;z-index:10;background:var(--bg)}
+/* No background: the logo, tabs and search button float over the page. Clicks between them reach what is underneath.
+   While search is open the header turns solid, so the search field stays readable over the products. */
+header{position:sticky;top:0;z-index:10;pointer-events:none}
+header :is(.brand,nav,.actions),header.searching{pointer-events:auto}
+header.searching{background:var(--bg)}
+/* Slides away on the way down the page and back on the way up; app.js adds .away. It stays put while search is open,
+   and comes back when the keyboard reaches something in it. The extra 24px clears the shadows. */
+header{transition:transform .4s cubic-bezier(.3,.9,.3,1)}
+header.away:not(.searching):not(:has(:focus-visible)){transform:translateY(calc(-100% - 24px))}
+@media (prefers-reduced-motion:reduce){header{transition:none}}
 header .bar-top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"brand nav actions";align-items:center;gap:8px 16px;min-height:72px}
 header .brand{grid-area:brand;justify-self:start;display:flex}
 /* Segmented tabs: the links sit on a grey track, and a raised white pill (the thumb) slides behind the current one.
-   app.js moves the thumb and adds .slide; until then the current link draws its own pill, so there is always one. */
-header nav{grid-area:nav;position:relative;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(0,0,0,.05)}
-header nav a{position:relative;text-decoration:none;color:var(--mute);font-size:14px;line-height:20px;font-weight:450;padding:6px 16px;border-radius:99px;transition:color .3s}
+   app.js moves the thumb and adds .slide; until then the current link draws its own pill, so there is always one.
+   The track is matte frosted glass: mostly grey, with only a soft hint of the products scrolling under it, and no shine or bright edges. */
+header nav{grid-area:nav;position:relative;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(227,227,227,.78);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+@media (prefers-reduced-transparency:reduce){header nav{background:#e6e6e6}}
+header nav a{position:relative;text-decoration:none;color:#4d4d4d;font-size:15px;padding:4px 16px;border-radius:99px;transition:color .3s}
 header nav a:hover{color:var(--ink)}
 header nav a[aria-current]{color:var(--ink)}
 header nav:not(.slide) a[aria-current],header nav .thumb{background:var(--fill);box-shadow:0 1px 3px rgba(0,0,0,.1),0 1px 1px rgba(0,0,0,.04)}
 header nav .thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;transition:transform .45s cubic-bezier(.3,.9,.3,1),width .45s cubic-bezier(.3,.9,.3,1)}
 header nav:not(.slide) .thumb{display:none}
 @media (prefers-reduced-motion:reduce){header nav .thumb{transition:none}}
-.actions{grid-area:actions;justify-self:end;display:flex;gap:8px}
-.actions button{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--mute)}
+.actions{grid-area:actions;justify-self:end;display:flex}
+.actions button{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.08);display:grid;place-items:center;color:var(--mute)}
 .actions button:hover{color:var(--ink)}
 /* Icons: Untitled UI (untitledui.com), 2px stroke on a 24px grid. */
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
