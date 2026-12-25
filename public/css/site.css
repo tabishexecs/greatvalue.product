@@ -2,7 +2,7 @@
    It has no rupee sign, so Geist supplies just that one character; the browser fetches Geist only for it. */
 @font-face{font-family:'Switzer';src:url(https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/fonts/Switzer-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Geist';src:url(/fonts/Geist-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+20B9}
-/* 12-column grid, 8px spacing steps, three type sizes (14, 16, 24), three weights (400 text, 450 buttons, 550 headings), no accent colour */
+/* 12-column grid, 8px spacing steps, three type sizes (14, 16, 24; the header tabs alone are 15, on wider screens), three weights (400 text, 450 buttons, 550 headings), no accent colour */
 :root{--bg:#f2f2f2;--ink:#111;--mute:#666;--rule:#ddd;--fill:#fff;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 /* Always keep room for the scrollbar, so the page doesn't shift sideways when it gets short (e.g. no search results). */
@@ -24,21 +24,32 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-header{position:sticky;top:0;z-index:10;background:var(--bg)}
+/* No background: the logo, tabs and search button float over the page. Clicks between them reach what is underneath.
+   While search is open the header turns solid, so the search field stays readable over the products. */
+header{position:sticky;top:0;z-index:10;pointer-events:none}
+header :is(.brand,nav,.actions),header.searching{pointer-events:auto}
+header.searching{background:var(--bg)}
+/* Slides away on the way down the page and back on the way up; app.js adds .away. It stays put while search is open,
+   and comes back when the keyboard reaches something in it. The extra 24px clears the shadows. */
+header{transition:transform .4s cubic-bezier(.3,.9,.3,1)}
+header.away:not(.searching):not(:has(:focus-visible)){transform:translateY(calc(-100% - 24px))}
+@media (prefers-reduced-motion:reduce){header{transition:none}}
 header .bar-top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"brand nav actions";align-items:center;gap:8px 16px;min-height:72px}
 header .brand{grid-area:brand;justify-self:start;display:flex}
 /* Segmented tabs: the links sit on a grey track, and a raised white pill (the thumb) slides behind the current one.
-   app.js moves the thumb and adds .slide; until then the current link draws its own pill, so there is always one. */
-header nav{grid-area:nav;position:relative;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(0,0,0,.05)}
-header nav a{position:relative;text-decoration:none;color:var(--mute);font-size:14px;line-height:20px;font-weight:450;padding:6px 16px;border-radius:99px;transition:color .3s}
+   app.js moves the thumb and adds .slide; until then the current link draws its own pill, so there is always one.
+   The track is matte frosted glass: mostly grey, with only a soft hint of the products scrolling under it, and no shine or bright edges. */
+header nav{grid-area:nav;position:relative;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(227,227,227,.78);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+@media (prefers-reduced-transparency:reduce){header nav{background:#e6e6e6}}
+header nav a{position:relative;text-decoration:none;color:#4d4d4d;font-size:15px;padding:4px 16px;border-radius:99px;transition:color .3s}
 header nav a:hover{color:var(--ink)}
 header nav a[aria-current]{color:var(--ink)}
 header nav:not(.slide) a[aria-current],header nav .thumb{background:var(--fill);box-shadow:0 1px 3px rgba(0,0,0,.1),0 1px 1px rgba(0,0,0,.04)}
 header nav .thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;transition:transform .45s cubic-bezier(.3,.9,.3,1),width .45s cubic-bezier(.3,.9,.3,1)}
 header nav:not(.slide) .thumb{display:none}
 @media (prefers-reduced-motion:reduce){header nav .thumb{transition:none}}
-.actions{grid-area:actions;justify-self:end;display:flex;gap:8px}
-.actions button{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--mute)}
+.actions{grid-area:actions;justify-self:end;display:flex}
+.actions button{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.08);display:grid;place-items:center;color:var(--mute)}
 .actions button:hover{color:var(--ink)}
 /* Icons: Untitled UI (untitledui.com), 2px stroke on a 24px grid. */
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -50,18 +61,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 }
 dialog{margin:auto;border:0;border-radius:16px;padding:16px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--fill);color:var(--ink)}
 dialog::backdrop{background:#0006}
-#suggest{display:flex;flex-direction:column;gap:8px;text-align:center}
-#suggest .thumbs{margin-bottom:16px}
-#suggest h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
-#suggest h2+p{margin-bottom:16px}
-#suggest input,#suggest textarea{width:100%;flex:none;font:inherit;color:inherit;background:var(--bg);border:1px solid transparent;border-radius:24px;padding:11px 15px;outline:none;text-align:left}
-#suggest textarea{border-radius:16px;resize:vertical}
-#suggest input:focus,#suggest textarea:focus{border-color:var(--ink)}
-#suggest .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:450}
-#suggest p:empty{display:none}
-#suggest .x{position:absolute;z-index:1;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
-#suggest .x svg{width:16px;height:16px}
-/* Welcome: the first-visit window, styled like the suggest form. */
+/* Welcome: the first-visit window. */
 #welcome{padding:24px;width:min(456px,calc(100vw - 32px))}
 .welcome{display:flex;flex-direction:column;gap:8px;text-align:center}
 .welcome .thumbs{margin-bottom:16px}
@@ -88,9 +88,16 @@ a.go:hover{color:var(--ink)}
 .title .go{background:var(--fill)}
 .item{position:relative}
 .item .go{position:absolute;top:12px;right:12px;background:var(--bg)}
+/* On phones the header stays on one row, with equal gaps either side of the tab pill. The page's side margins narrow to 16px, and the
+   tabs' padding gives way before those 16px gaps do: 343px is everything else in the row (margins, logo, search, gaps and the labels). */
+@media (max-width:520px){
+ .wrap{padding-left:16px;padding-right:16px}
+ header .bar-top{grid-template-columns:auto auto auto;justify-content:space-between;gap:0}
+ header nav{gap:0}
+ header nav a{font-size:14px;padding-left:clamp(4px,(100vw - 343px)/6,16px);padding-right:clamp(4px,(100vw - 343px)/6,16px)}
+}
+@media (max-width:340px){header nav a{font-size:12px}}
 @media (max-width:760px){
- header .bar-top{grid-template-columns:1fr auto;grid-template-areas:"brand actions" "nav nav";padding-top:8px;padding-bottom:8px}
- header nav{justify-self:center}
   .feature .ph,.feature article{grid-column:1/-1;margin-left:0}
 }
 
@@ -113,13 +120,19 @@ body{overflow-anchor:none}
 #searchX{flex:none;width:48px;height:48px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--mute)}
 #searchX:hover{color:var(--ink)}
 #searchX svg{width:18px;height:18px}
-.searchbar.pill:focus-within{box-shadow:0 0 0 1px #bbb}
+.searchbar.pill:focus-within{box-shadow:0 0 0 1px var(--rule)}
 .searchbar input:focus-visible{outline:none}
 header.searching~main .bar{display:none}
 .searchbar svg{flex:none;width:18px;height:18px;color:var(--mute)}
 .searchbar input{height:100%}
+/* The changing hint ("Search “Casio F-91W”") is drawn over the field, because a real placeholder can't be animated. app.js changes the
+   word. The real placeholder stays, unseen, and tells the hint when the field is empty. */
+.searchbar{position:relative}
+.searchbar input::placeholder{color:transparent}
+.hint{position:absolute;inset:0 16px 0 42px;display:flex;align-items:center;gap:.25em;overflow:hidden;white-space:nowrap;color:var(--mute);pointer-events:none}
+.hint span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.searchbar input:not(:placeholder-shown)+.hint{display:none}
 header.searching~main #products{scroll-margin-top:136px}
-@media (max-width:760px){header.searching~main #products{scroll-margin-top:172px}}
 @media (prefers-reduced-motion:reduce){.searchwrap,.searching .searchwrap{transition:none}}
 /* No built-in clear (×) button inside the search field. */
 .searchbar input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
@@ -148,8 +161,8 @@ header.searching~main #products{scroll-margin-top:136px}
 .sign p:empty,.nudge p:empty{display:none}
 .links{grid-column:7/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;align-items:start}
 .links>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.links a,.links button{color:var(--ink);text-decoration:none;padding:0;font:inherit;text-align:left}
-.links a:hover,.links button:hover{text-decoration:underline}
+.links a{color:var(--ink);text-decoration:none}
+.links a:hover{text-decoration:underline}
 .legal{grid-column:1/-1;margin-top:16px}
 .pill{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:999px;padding:4px 4px 4px 16px}
 .pill:focus-within{box-shadow:0 0 0 1px var(--ink)}
@@ -168,7 +181,7 @@ header.searching~main #products{scroll-margin-top:136px}
 /* Each photo sits whole inside its tile with the same room on every side, so the strip looks even.
    The product photos all fill most of their frame (85-100% of the longer side), so equal padding makes them read as one size. */
 .thumbs img{width:100%;height:100%;padding:12%;object-fit:contain;display:block}
-#suggest .thumbs i,.welcome .thumbs i{width:96px;height:96px}
+.welcome .thumbs i{width:96px;height:96px}
 @keyframes marquee{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.thumbs div{animation:none}}
 .nudge .x{position:absolute;z-index:1;top:-12px;right:-4px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}

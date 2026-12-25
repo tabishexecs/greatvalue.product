@@ -112,7 +112,6 @@ function nudge(){
 $('humanX').onclick=()=>{met=true;nudge()};
 $('nudgeX').onclick=()=>{closed=true;try{localStorage.setItem('nudgeClosed','1')}catch(e){}nudge()};
 addEventListener('scroll',nudge,{passive:true});
-$('footSubmit').onclick=()=>$('openSubmit').click();
 $('subscribe').addEventListener('click',e=>{const a=e.target.closest('a[data-cat],a[data-q]');if(!a)return;e.preventDefault();cat=a.dataset.cat||'All';$('q').value=a.dataset.q||'';setSearch(!!a.dataset.q);if(a.dataset.cat){const c=cat;openPage('browse');cat=c;draw()}else{draw();$('products').scrollIntoView()}});
 const navLinks=[...document.querySelectorAll('header nav a')];
 function mark(){
@@ -140,6 +139,15 @@ addEventListener('resize',()=>slide(true));
 document.fonts.ready.then(()=>slide(true));
 addEventListener('scroll',mark,{passive:true});
 const header=document.querySelector('header');
+/* Hides the header on the way down and shows it on the way up. A turn counts only after 8px, so a shaky finger doesn't
+   make it flicker. The position is kept within the page, so the bounce at either end on iOS isn't read as a turn. */
+let turn=scrollY;
+addEventListener('scroll',()=>{
+  const y=Math.max(0,Math.min(scrollY,document.documentElement.scrollHeight-innerHeight)),away=header.classList.contains('away');
+  if(y<=header.offsetHeight){header.classList.remove('away');turn=y}
+  else if(away?y>turn:y<turn)turn=y;
+  else if(Math.abs(y-turn)>=8){header.classList.toggle('away',!away);turn=y}
+},{passive:true});
 /* The featured pick folds away while search is open. */
 function showFeature(on){
   const s=$('feature');
@@ -162,10 +170,32 @@ function fold(el,on,display){
   el.style.overflow='hidden';
   el.animate(on?[none,full]:[full,none],{duration:300,easing:'ease'}).onfinish=()=>{el.style.display=el.style.overflow=''};
 }
+/* While search is open and empty, its hint runs through real product names, so every suggestion finds something.
+   Each time search opens it carries on to the next name. With reduced motion on, it stays on that one. */
+let hintTimer=0,hintAt=0;
+function hint(on){
+  const w=$('hintWord');
+  clearInterval(hintTimer);
+  w.getAnimations().forEach(a=>a.cancel());
+  if(!on)return;
+  const name=()=>`“${P[hintAt++%P.length].name}”`;
+  if(P.length)w.textContent=name();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  hintTimer=setInterval(()=>{
+    if($('q').value||!P.length||document.hidden)return;
+    const next=name();
+    w.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-10px)'}],{duration:200,easing:'ease-in',fill:'forwards'}).onfinish=e=>{
+      w.textContent=next;
+      e.target.cancel();
+      w.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
+    };
+  },2500);
+}
 function setSearch(on){
   const changed=header.classList.contains('searching')!==on;
   header.classList.toggle('searching',on);$('openSearch').setAttribute('aria-expanded',on);
   if(changed){
+    hint(on);
     showFeature(!on);
     fold(document.querySelector('#products .bar'),!on,'flex');
     nudge();
@@ -175,8 +205,6 @@ document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click
 function closeSearch(){setSearch(false);$('q').value='';draw()}
 $('openSearch').onclick=()=>{if(header.classList.contains('searching'))return closeSearch();cat='All';setSearch(true);draw();scrollTo({top:0,behavior:'smooth'});$('q').focus({preventScroll:true})};
 $('q').onkeydown=e=>{if(e.key==='Escape'){closeSearch();$('openSearch').focus()}};
-$('openSubmit').onclick=()=>{$('sMsg').textContent='';$('dlg').showModal()};
-$('closeDlg').onclick=()=>$('dlg').close();
 /* Welcome window: shown once, on a first visit, after the products have loaded.
    If the browser can't remember that it was seen, it isn't shown, so it never repeats. */
 function welcome(){
@@ -184,7 +212,7 @@ function welcome(){
   const preview=new URLSearchParams(location.search).has('welcome');
   if(!preview){
     let seen=true;try{seen=localStorage.getItem('welcomed')==='1'}catch(e){}
-    if(seen||$('dlg').open)return;
+    if(seen)return;
     try{localStorage.setItem('welcomed','1')}catch(e){return}
   }
   /* The "Picked by a person" card says the same thing, so it stays away for now. */
@@ -198,7 +226,6 @@ $('welcome').onclick=e=>{
   const r=$('welcome').getBoundingClientRect();
   if(e.target===$('welcome')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))$('welcome').close();
 };
-$('suggest').onsubmit=e=>{e.preventDefault();$('sMsg').textContent="Suggestions aren't connected yet, so nothing was sent."};
 async function start(){
   /* Usually the server has already drawn the products into the page. The browser takes them from
      there, notes what is on screen, and redraws only what differs (for example on #browse). */
