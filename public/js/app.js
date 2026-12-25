@@ -1,4 +1,4 @@
-import {esc,link,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,catsHTML,thumbsHTML} from './render.js';
+import {esc,link,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,catsHTML,brandsHTML,thumbsHTML} from './render.js';
 const $=id=>document.getElementById(id);
 /* Products arrive inside the page (see lib/page.js), or else from /api/products (see api/products.js). */
 let P=[],f=null,tabs=['All'],loaded=false;
@@ -10,7 +10,7 @@ function showProducts(list){
   P=list;loaded=true;
   f=featuredOf(P);
   tabs=tabsOf(P);
-  put($('footCats'),catsHTML(tabs));
+  put($('footCats'),catsHTML(tabs));put($('footBrands'),brandsHTML(P));
   const thumbs=thumbsHTML(P);
   document.querySelectorAll('.thumbs').forEach(t=>put(t,thumbs));
   put($('feature'),featureHTML(f));
