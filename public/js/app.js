@@ -170,10 +170,32 @@ function fold(el,on,display){
   el.style.overflow='hidden';
   el.animate(on?[none,full]:[full,none],{duration:300,easing:'ease'}).onfinish=()=>{el.style.display=el.style.overflow=''};
 }
+/* While search is open and empty, its hint runs through real product names, so every suggestion finds something.
+   Each time search opens it carries on to the next name. With reduced motion on, it stays on that one. */
+let hintTimer=0,hintAt=0;
+function hint(on){
+  const w=$('hintWord');
+  clearInterval(hintTimer);
+  w.getAnimations().forEach(a=>a.cancel());
+  if(!on)return;
+  const name=()=>`“${P[hintAt++%P.length].name}”`;
+  if(P.length)w.textContent=name();
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  hintTimer=setInterval(()=>{
+    if($('q').value||!P.length||document.hidden)return;
+    const next=name();
+    w.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-10px)'}],{duration:200,easing:'ease-in',fill:'forwards'}).onfinish=e=>{
+      w.textContent=next;
+      e.target.cancel();
+      w.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.8,.2,1)'});
+    };
+  },2500);
+}
 function setSearch(on){
   const changed=header.classList.contains('searching')!==on;
   header.classList.toggle('searching',on);$('openSearch').setAttribute('aria-expanded',on);
   if(changed){
+    hint(on);
     showFeature(!on);
     fold(document.querySelector('#products .bar'),!on,'flex');
     nudge();

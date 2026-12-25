@@ -120,11 +120,18 @@ body{overflow-anchor:none}
 #searchX{flex:none;width:48px;height:48px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--mute)}
 #searchX:hover{color:var(--ink)}
 #searchX svg{width:18px;height:18px}
-.searchbar.pill:focus-within{box-shadow:0 0 0 1px #bbb}
+.searchbar.pill:focus-within{box-shadow:0 0 0 1px var(--rule)}
 .searchbar input:focus-visible{outline:none}
 header.searching~main .bar{display:none}
 .searchbar svg{flex:none;width:18px;height:18px;color:var(--mute)}
 .searchbar input{height:100%}
+/* The changing hint ("Search “Casio F-91W”") is drawn over the field, because a real placeholder can't be animated. app.js changes the
+   word. The real placeholder stays, unseen, and tells the hint when the field is empty. */
+.searchbar{position:relative}
+.searchbar input::placeholder{color:transparent}
+.hint{position:absolute;inset:0 16px 0 42px;display:flex;align-items:center;gap:.25em;overflow:hidden;white-space:nowrap;color:var(--mute);pointer-events:none}
+.hint span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.searchbar input:not(:placeholder-shown)+.hint{display:none}
 header.searching~main #products{scroll-margin-top:136px}
 @media (prefers-reduced-motion:reduce){.searchwrap,.searching .searchwrap{transition:none}}
 /* No built-in clear (×) button inside the search field. */
