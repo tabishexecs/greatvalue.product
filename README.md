@@ -54,10 +54,10 @@ The database won't save a product without a link that starts with `http://` or `
 Products whose `url` goes to Amazon follow the Amazon Associates terms:
 
 - **Link:** include your Associates tag, e.g. `https://www.amazon.in/dp/B01FFIQFGY?tag=yourtag-21`. Without it, no commission is earned.
-- **Price:** the site shows "See on Amazon" instead of `price_inr`. Amazon only allows prices that come from its own links or API. The column still needs a value, but visitors never see it.
+- **Price:** the site shows "on" and the small Amazon logo (`public/images/amazon.svg`) instead of `price_inr`. Amazon only allows prices that come from its own links or API. The column still needs a value, but visitors never see it.
 - **Photo:** never upload a photo from an Amazon page. Amazon doesn't allow its images to be stored or altered. Use your own photo, or one the brand allows you to use.
 - **Text:** don't copy descriptions, reviews or star ratings from Amazon.
-- **Disclosure:** "As an Amazon Associate I earn from qualifying purchases." is in the footer and beside the Buy button. Keep the wording as it is.
+- **Disclosure:** "As an Amazon Associate I earn from qualifying purchases." is beside the Buy button in the product details window. Keep the wording as it is.
 
 ## Adding specifications
 

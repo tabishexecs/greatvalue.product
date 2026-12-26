@@ -2,8 +2,8 @@
    It has no rupee sign, so Geist supplies just that one character; the browser fetches Geist only for it. */
 @font-face{font-family:'Switzer';src:url(https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/fonts/Switzer-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Geist';src:url(/fonts/Geist-Variable.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+20B9}
-/* 12-column grid, 8px spacing steps, three type sizes (14, 16, 24; the header tabs alone are 15, on wider screens), three weights (400 text, 450 buttons, 550 headings), no accent colour */
-:root{--bg:#f2f2f2;--ink:#111;--mute:#666;--rule:#ddd;--fill:#fff;color-scheme:light}
+/* 12-column grid, 8px spacing steps, three type sizes (14, 16, 24; plus 15 for the header tabs, and 18 and 15 for the pop-up cards), three weights (400 text, 450 buttons, 550 headings), no accent colour */
+:root{--bg:#f2f2f2;--ink:#111;--mute:#666;--rule:#ddd;--fill:#fff;--foot:#d4d4d4;color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0}
 /* Always keep room for the scrollbar, so the page doesn't shift sideways when it gets short (e.g. no search results). */
 html{scrollbar-gutter:stable}
@@ -24,32 +24,20 @@ button{cursor:pointer}
 [hidden]{display:none!important}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* No background: the logo, tabs and search button float over the page. Clicks between them reach what is underneath.
-   While search is open the header turns solid, so the search field stays readable over the products. */
-header{position:sticky;top:0;z-index:10;pointer-events:none}
-header :is(.brand,nav,.actions),header.searching{pointer-events:auto}
-header.searching{background:var(--bg)}
-/* Slides away on the way down the page and back on the way up; app.js adds .away. It stays put while search is open,
-   and comes back when the keyboard reaches something in it. The extra 24px clears the shadows. */
+header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--rule)}
+/* Slides away on the way down the page and back on the way up; app.js adds .away. It also
+   comes back when the keyboard reaches something in it. */
 header{transition:transform .4s cubic-bezier(.3,.9,.3,1)}
-header.away:not(.searching):not(:has(:focus-visible)){transform:translateY(calc(-100% - 24px))}
+header.away:not(:has(:focus-visible)){transform:translateY(-100%)}
 @media (prefers-reduced-motion:reduce){header{transition:none}}
-header .bar-top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"brand nav actions";align-items:center;gap:8px 16px;min-height:72px}
+header .bar-top{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"brand nav actions";align-items:center;gap:8px 16px;min-height:59px;padding-bottom:4px}
 header .brand{grid-area:brand;justify-self:start;display:flex}
-/* Segmented tabs: the links sit on a grey track, and a raised white pill (the thumb) slides behind the current one.
-   app.js moves the thumb and adds .slide; until then the current link draws its own pill, so there is always one.
-   The track is matte frosted glass: mostly grey, with only a soft hint of the products scrolling under it, and no shine or bright edges. */
-header nav{grid-area:nav;position:relative;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(227,227,227,.78);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-@media (prefers-reduced-transparency:reduce){header nav{background:#e6e6e6}}
-header nav a{position:relative;text-decoration:none;color:#4d4d4d;font-size:15px;padding:4px 16px;border-radius:99px;transition:color .3s}
+header nav{grid-area:nav;display:flex;gap:4px}
+header nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:4px 16px;border-radius:99px}
 header nav a:hover{color:var(--ink)}
-header nav a[aria-current]{color:var(--ink)}
-header nav:not(.slide) a[aria-current],header nav .thumb{background:var(--fill);box-shadow:0 1px 3px rgba(0,0,0,.1),0 1px 1px rgba(0,0,0,.04)}
-header nav .thumb{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;transition:transform .45s cubic-bezier(.3,.9,.3,1),width .45s cubic-bezier(.3,.9,.3,1)}
-header nav:not(.slide) .thumb{display:none}
-@media (prefers-reduced-motion:reduce){header nav .thumb{transition:none}}
+header nav a[aria-current]{background:var(--fill);color:var(--ink)}
 .actions{grid-area:actions;justify-self:end;display:flex}
-.actions button{width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.08);display:grid;place-items:center;color:var(--mute)}
+.actions button{width:40px;height:40px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--mute)}
 .actions button:hover{color:var(--ink)}
 /* Icons: Untitled UI (untitledui.com), 2px stroke on a 24px grid. */
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -82,6 +70,8 @@ dialog::backdrop{background:#0006}
 .pick{display:flex;align-items:center;gap:4px;color:#b08a3e}
 .pick svg{flex:none;width:22px;height:22px}
 .title{display:flex;align-items:center;gap:12px;margin:8px 0}
+.feature :is(.ph,article){cursor:pointer}
+.feature .open{padding:0;text-align:left}
 .feature dl{margin-top:24px;border-top:1px solid var(--rule)}
 .feature dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
 .go{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}
@@ -90,20 +80,15 @@ a.go:hover{color:var(--ink)}
 .title .go{background:var(--fill)}
 .item{position:relative}
 .item .go{position:absolute;top:12px;right:12px;background:var(--bg)}
-/* On phones the header stays on one row, with equal gaps either side of the tab pill. The page's side margins narrow to 16px, and the
-   tabs' padding gives way before those 16px gaps do: 343px is everything else in the row (margins, logo, search, gaps and the labels). */
+/* On phones the page's side margins narrow to 16px and the header is just the logo and search, without the links. */
 @media (max-width:520px){
  .wrap{padding-left:16px;padding-right:16px}
- header .bar-top{grid-template-columns:auto auto auto;justify-content:space-between;gap:0}
- header nav{gap:0}
- header nav a{font-size:14px;padding-left:clamp(4px,(100vw - 343px)/6,16px);padding-right:clamp(4px,(100vw - 343px)/6,16px)}
+ header nav{display:none}
 }
-@media (max-width:340px){header nav a{font-size:12px}}
 @media (max-width:760px){
   .feature .ph,.feature article{grid-column:1/-1;margin-left:0}
 }
 
-#products{scroll-margin-top:72px}
 /* The catalogue page has no featured pick, so the products start a little below the header instead,
    as the featured pick does on the home page. The space slides away while search is open. */
 body.browse #feature{display:none}
@@ -115,9 +100,9 @@ body.browse header:not(.searching)~main #products{padding-top:32px}
 .tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
 body{overflow-anchor:none}
 .searchwrap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
-.searching .searchwrap{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease}
+header.searching+.searchwrap{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease}
 .searchwrap>div{overflow:hidden;min-height:0}
-.searchrow{display:flex;align-items:center;gap:8px;padding-top:2px;padding-bottom:14px}
+.searchrow{display:flex;align-items:center;gap:8px;padding-top:32px;padding-bottom:2px}
 .searchbar{flex:1;min-width:0;height:48px}
 #searchX{flex:none;width:48px;height:48px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--mute)}
 #searchX:hover{color:var(--ink)}
@@ -134,8 +119,7 @@ header.searching~main .bar{display:none}
 .hint{position:absolute;inset:0 16px 0 42px;display:flex;align-items:center;gap:.25em;overflow:hidden;white-space:nowrap;color:var(--mute);pointer-events:none}
 .hint span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .searchbar input:not(:placeholder-shown)+.hint{display:none}
-header.searching~main #products{scroll-margin-top:136px}
-@media (prefers-reduced-motion:reduce){.searchwrap,.searching .searchwrap{transition:none}}
+@media (prefers-reduced-motion:reduce){.searchwrap,header.searching+.searchwrap{transition:none}}
 /* No built-in clear (×) button inside the search field. */
 .searchbar input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-top:32px}
@@ -149,6 +133,9 @@ header.searching~main #products{scroll-margin-top:136px}
 .item .open::after{content:"";position:absolute;inset:0;border-radius:16px}
 .item .go{z-index:1}
 .item a.price{position:relative;z-index:1}
+/* "on" + the small Amazon logo. The smile hangs below the line, so the "a" sits level with the text. */
+a.price:has(img){text-decoration:none}
+a.price img{display:inline-block;width:16px;height:16px;margin:-2px 0 -4px 1px;vertical-align:-.3px}
 .item p+.line{margin-top:4px}
 .item p{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* The white card holds the photo and its details, all set at 14px. */
@@ -156,17 +143,17 @@ header.searching~main #products{scroll-margin-top:136px}
 .item .line,.item p{padding-left:16px;padding-right:16px}
 #empty{padding:48px 0}
 @media (max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item .line{display:block}}
-@media (max-width:500px){.grid{grid-template-columns:minmax(0,1fr)}.item .line{display:flex}}
+/* One card per row: photos a little wider than tall, so the cards aren't too long. */
+@media (max-width:500px){.grid{grid-template-columns:minmax(0,1fr)}.item .line{display:flex}.item .ph{aspect-ratio:6/5}}
 
-.foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 24px;border-top:1px solid var(--rule);margin-top:96px;padding-top:48px;padding-bottom:32px;scroll-margin-top:72px}
-.sign{grid-column:span 5;max-width:380px;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+/* The footer is a deeper grey than the page (--foot), and the page breaks up into it through a strip of letters (js/dissolve.js, which reads --foot too). */
+.dissolve{display:block;width:100%;height:308px;margin-top:32px}
+.foot{background:var(--foot);padding-top:32px;padding-bottom:64px;scroll-margin-top:60px}
+.foot .mute{color:#555}
+@media (max-width:760px){.dissolve{height:224px}}
+.sign{max-width:380px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
 .sign .pill{align-self:stretch;margin-top:8px}
 .sign p:empty,.nudge p:empty{display:none}
-.links{grid-column:7/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;align-items:start}
-.links>div{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.links a{color:var(--ink);text-decoration:none}
-.links a:hover{text-decoration:underline}
-.legal{grid-column:1/-1;margin-top:16px}
 .pill{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:999px;padding:4px 4px 4px 16px}
 .pill:focus-within{box-shadow:0 0 0 1px var(--ink)}
 .pill input{flex:1;min-width:0;border:0;background:none;padding:6px 0;outline:none}
@@ -175,12 +162,13 @@ header.searching~main #products{scroll-margin-top:136px}
 .nudge[hidden]{display:none}
 .human h2{margin-bottom:4px}
 .human img{display:block}
-.nudge h2{font-size:16px;line-height:24px;margin-top:16px}
+.nudge h2{font-size:18px;line-height:24px;margin-top:16px}
+.nudge .mute{font-size:15px}
 .nudge .pill{background:var(--bg);margin-top:16px}
 .nudge #nmsg{margin-top:8px}
 .thumbs{overflow:hidden;flex:none}
 .thumbs div{display:flex;width:max-content;animation:marquee 24s linear infinite}
-.thumbs i{flex:none;width:72px;height:72px;margin-right:8px;border-radius:8px;background:var(--bg);overflow:hidden}
+.thumbs i{flex:none;width:88px;height:88px;margin-right:8px;border-radius:8px;background:var(--bg);overflow:hidden}
 /* Each photo sits whole inside its tile with the same room on every side, so the strip looks even.
    The product photos all fill most of their frame (85-100% of the longer side), so equal padding makes them read as one size. */
 .thumbs img{width:100%;height:100%;padding:12%;object-fit:contain;display:block}
@@ -191,14 +179,22 @@ header.searching~main #products{scroll-margin-top:136px}
 @media (prefers-reduced-motion:reduce){.thumbs div{animation:none}}
 .nudge .x{position:absolute;z-index:1;top:-12px;right:-4px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
 .nudge .x svg{width:16px;height:16px}
-@media (max-width:760px){.sign,.links{grid-column:1/-1}}
-@media (max-width:440px){.links{grid-template-columns:repeat(2,minmax(0,1fr))}.nudge .thumbs{display:none}}
+/* On phones the cards are as wide as the products. */
+/* On phones the cards are bottom sheets: attached to the bottom of the screen, edge to edge, with the close button inside, level with
+   the first line, as in the details window. The deep bottom padding keeps their contents clear of the phone's home bar. */
+@media (max-width:520px){
+ .nudge{left:0;right:0;bottom:0;width:auto;padding:24px 16px 40px;border-radius:16px 16px 0 0;box-shadow:0 -1px 0 rgba(0,0,0,.06),0 -2px 8px rgba(0,0,0,.05)}
+ .nudge .x{top:16px;right:16px;width:40px;height:40px;background:var(--bg);box-shadow:none;color:var(--mute)}
+ .nudge .thumbs{display:none}
+ #nudge h2{margin-top:0}
+}
 
 /* Product details. Top: the photo beside the name, description and the Buy button.
    Below: the specifications. */
 #detail{padding:0;width:min(720px,calc(100vw - 32px))}
 /* Text in the window is 14px, as on the product cards; the product name (24px) and description (15px) are larger. */
 .detail{font-size:14px;line-height:20px;position:relative;padding:24px;max-height:calc(100dvh - 32px);overflow-y:auto}
+.detail:focus{outline:none}
 .detail .x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--bg);color:var(--mute);display:grid;place-items:center}
 .detail .x:hover{color:var(--ink)}
 .detail .x svg{width:18px;height:18px}
@@ -215,7 +211,7 @@ header.searching~main #products{scroll-margin-top:136px}
 .shop svg{width:16px;height:16px}
 /* No shop link yet: the button shows where it will be, but does nothing. */
 .shop[aria-disabled]{background:var(--rule);color:var(--mute);cursor:default}
-/* Specifications: one row each, label on the left, value on the right, a line only between rows. */
+/* Specifications: one row each, label on the left, value on the right, a line only between rows. Phones get cards to swipe, below. */
 .specs{margin-top:32px}
 .specs div{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
 .specs div+div{border-top:1px solid #eee}
@@ -227,12 +223,19 @@ header.searching~main #products{scroll-margin-top:136px}
 /* Narrow screens: a smaller photo. */
 @media (max-width:600px){
   .detail{padding:16px}
-  /* The name sits beside the photo; the description and price run the full width below. */
-  .sum{grid-template-columns:96px minmax(0,1fr);gap:0 16px}
-  .what,.what .name{display:contents}
-  .what h2{align-self:center;padding-right:40px}
-  .what .name p,.buy{grid-column:1/-1}
-  .what .name p{margin-top:16px}
+  /* One centred column: photo, name, description, Buy button. The description stops after two lines; tapping it shows the rest (app.js). */
+  .sum{grid-template-columns:minmax(0,1fr);gap:16px}
+  .sum .ph{width:160px;justify-self:center}
+  .what .name{padding-right:0;text-align:center}
+  #detailWhy:not(.full){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+  #detailWhy[role=button]{cursor:pointer}
   .buy{margin-top:0;padding-top:16px}
-  .shop{width:100%;justify-content:center}
+  .shop{width:100%;justify-content:center;padding:12px 16px;font-size:16px;line-height:24px}
+  .buy p{width:100%;text-align:center}
+  /* Specs: a row of cards to swipe. One is in full view and the next is cut off by the window's edge, which shows there is more.
+     The row runs to both edges of the window. A quick swipe can pass several cards. */
+  .specs{display:flex;gap:8px;margin:24px -16px 0;padding:0 16px;scroll-padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+  .specs::-webkit-scrollbar{display:none}
+  .specs div,.specs div+div{flex:0 0 76%;flex-direction:column;justify-content:flex-start;gap:4px;padding:16px;border:0;border-radius:12px;background:var(--bg);scroll-snap-align:start}
+  .specs dd{font-size:16px;line-height:24px;text-align:left}
 }
