@@ -92,7 +92,7 @@ html:has(dialog[open]) body{padding-right:var(--bar,0px)}
 .feature .ph.inset img{padding:10%}
 .feature article{grid-column:8/-1;margin-left:40px;align-self:end}
 .feature h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
-.pick{display:flex;align-items:center;gap:4px;color:#b08a3e}
+.pick{display:flex;align-items:center;gap:4px;color:#ce320c}
 .pick svg{flex:none;width:22px;height:22px}
 .title{display:flex;align-items:center;gap:12px;margin:8px 0}
 .feature :is(.ph,article){cursor:pointer}
