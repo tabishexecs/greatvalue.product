@@ -28,10 +28,13 @@
 <!-- Opened by the search button. Sits on the page under the header, and scrolls with it. -->
 <div class="searchwrap" id="searchwrap" role="search"><div><div class="wrap searchrow"><div class="pill searchbar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg><input id="q" type="search" placeholder="Search products" aria-label="Search products" autocomplete="off"><span class="hint" aria-hidden="true">Search <span id="hintWord">products</span></span></div><button type="button" id="searchX" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div></div>
 <!-- Shown once, on a visitor's first visit. See welcome() in js/app.js. -->
-<dialog id="welcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeLead"><div class="welcome">
+<dialog id="welcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeLead">
+<!-- The page breaking up behind the window. Drawn by js/dissolve.js, like the strip above the footer. -->
+<canvas id="welcomeVeil" aria-hidden="true"></canvas>
+<div class="welcome">
   <button type="button" class="x" id="welcomeX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   <div class="thumbs" aria-hidden="true"><!--@thumbs--></div>
-  <h2 id="welcomeTitle">Great value for the price</h2>
+  <h2 id="welcomeTitle">Curated products with great value</h2>
   <p class="mute" id="welcomeLead">Every product here is picked because it gives great value for what it costs. No product is ever sponsored.</p>
   <button type="button" class="send" id="welcomeGo">Start browsing</button>
 </div></dialog>
