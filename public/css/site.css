@@ -36,17 +36,28 @@ header nav{grid-area:nav;display:flex;gap:4px}
 header nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:4px 16px;border-radius:99px}
 header nav a:hover{color:var(--ink)}
 header nav a[aria-current]{background:var(--fill);color:var(--ink)}
-.actions{grid-area:actions;justify-self:end;display:flex;gap:12px}
-/* The + sits 4px from the Mobbin logo and 12px from search, so the first two read as a pair. */
+.actions{position:relative;grid-area:actions;justify-self:end;display:flex;gap:12px}
+/* The + sits 4px from the sponsor's logo and 12px from search, so the first two read as a pair. */
 .actions .plus{margin-left:-8px}
-.actions :is(a,button){width:40px;height:40px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--mute)}
-.actions :is(a,button):hover{color:var(--ink)}
+:is(.actions>button,.sponsor>a){width:40px;height:40px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--mute)}
+:is(.actions>button,.sponsor>a):hover{color:var(--ink)}
 /* Icons: Untitled UI (untitledui.com), 2px stroke on a 24px grid. */
 svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.actions svg{width:18px;height:18px}
-/* Mobbin's logo is a solid shape, wider than it is tall, and always full black, unlike the grey icons. */
-.actions .mobbin,.actions .mobbin:hover{color:#000}
-.actions .mobbin svg{width:22px;height:auto;fill:currentColor;stroke:none}
+.actions>button svg{width:18px;height:18px}
+.sponsor img{display:block}
+/* The sponsor's card, lined up with the right edge of the buttons. Its top padding bridges the gap below the logo, so the mouse can
+   move from one to the other, and it waits a moment before closing. app.js adds .shut when Escape is pressed. */
+.ad{position:absolute;top:100%;right:0;width:288px;padding-top:12px;font-size:14px;line-height:20px;opacity:0;visibility:hidden;translate:0 -4px;transition:opacity .15s ease .12s,translate .15s ease .12s,visibility .15s .12s}
+.sponsor:not(.shut):has(:focus-visible) .ad{opacity:1;visibility:visible;translate:none;transition-delay:0s}
+@media (hover:hover){.sponsor:not(.shut):hover .ad{opacity:1;visibility:visible;translate:none;transition-delay:0s}}
+@media (prefers-reduced-motion:reduce){.ad{transition:none}}
+.ad>div{background:var(--fill);border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.14)}
+.about{padding:16px}
+.who{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.who strong{font-size:16px;line-height:24px;font-weight:550}
+.who span{margin-left:auto}
+.visit{display:inline-flex;align-items:center;gap:4px;margin-top:20px}
+.visit svg{width:16px;height:16px}
 /* The product card's link arrow nudges toward the shop on hover and keyboard focus; no other icon moves. */
 @media (prefers-reduced-motion:no-preference){
   .item .go>svg{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}

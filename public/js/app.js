@@ -133,6 +133,9 @@ addEventListener('scroll',()=>{
   else if(away?y>turn:y<turn)turn=y;
   else if(Math.abs(y-turn)>=8){header.classList.toggle('away',!away);turn=y}
 },{passive:true});
+/* Escape closes the sponsor's card, which site.css opens on hover and focus. It can open again once the mouse or focus has left. */
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('sponsor').classList.toggle('shut',$('sponsor').matches(':hover,:focus-within'))});
+['mouseleave','focusout'].forEach(t=>$('sponsor').addEventListener(t,()=>$('sponsor').classList.remove('shut')));
 /* The featured pick folds away while search is open. */
 function showFeature(on){
   const s=$('feature');
