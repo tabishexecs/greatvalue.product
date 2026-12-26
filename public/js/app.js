@@ -15,8 +15,8 @@ function showProducts(list){
   const thumbs=thumbsHTML(P);
   document.querySelectorAll('.thumbs').forEach(t=>put(t,thumbs));
   put($('feature'),featureHTML(f));
-  /* The page just grew, so recheck which menu item is current and which card shows. */
-  draw();mark();nudge();
+  /* The page just grew, so recheck which menu item is current. */
+  draw();mark();
 }
 let cat='All',page='home';
 /* Browse is its own page inside this one file: #browse in the address. */
@@ -24,7 +24,7 @@ const pageFromHash=()=>location.hash==='#browse'?'browse':'home';
 function setPage(name){
   page=name;
   document.body.classList.toggle('browse',name==='browse');
-  draw();mark();nudge();
+  draw();mark();
 }
 function openPage(name){
   if(header.classList.contains('searching'))closeSearch();
@@ -106,43 +106,6 @@ $('q').oninput=draw;
 $('searchX').onclick=()=>{closeSearch();$('openSearch').focus()};
 const NOPE="Sign-up isn't connected yet, so your email wasn't saved.";
 $('form').onsubmit=e=>{e.preventDefault();$('msg').textContent=NOPE};
-$('nform').onsubmit=e=>{e.preventDefault();$('nmsg').textContent=NOPE};
-/* Newsletter nudge: appears after the first screen, hides over the footer, stays closed once dismissed. */
-let closed=false;try{closed=localStorage.getItem('nudgeClosed')==='1'}catch(e){}
-/* Closing this one only lasts until the reader scrolls away; it returns at the top. */
-let met=false;
-/* One card at a time: the hand-picked note on the first screen, the newsletter after it. */
-/* The two cards share one spot, so a swap is animated as a single card changing shape. */
-let shown=null,greeted=false,moves=[];
-function nudge(){
-  const past=scrollY>=innerHeight*.5;
-  if(past)met=false;
-  const el=past
-    ?(closed||$('subscribe').getBoundingClientRect().top<innerHeight?null:$('nudge'))
-    :(met||document.querySelector('header.searching')?null:$('human'));
-  if(el===shown)return;
-  const prev=shown,from=prev?prev.offsetHeight:0;
-  shown=el;
-  moves.forEach(a=>a.cancel());moves=[];
-  [$('human'),$('nudge')].forEach(c=>{c.hidden=c!==el;c.style.overflow=''});
-  if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const ease={duration:450,easing:'cubic-bezier(.2,.8,.2,1)'};
-  if(!prev){
-    /* On phones it is a bottom sheet, so it slides all the way up from the edge. */
-    const from=matchMedia('(max-width:520px)').matches?{transform:'translateY(100%)'}:{opacity:0,transform:'translateY(12px)'};
-    moves.push(el.animate([from,{opacity:1,transform:'none'}],{...ease,delay:greeted?0:1000,fill:'backwards'}));
-  }else{
-    const size=el.animate([{height:from+'px'},{height:el.offsetHeight+'px'}],ease);
-    el.style.overflow='hidden';
-    size.onfinish=()=>{el.style.overflow=''};
-    moves.push(size);
-    [...el.children].forEach(c=>moves.push(c.animate([{opacity:0},{opacity:1}],{duration:250,delay:c.classList.contains('x')?450:150,fill:'backwards'})));
-  }
-  greeted=true;
-}
-$('humanX').onclick=()=>{met=true;nudge()};
-$('nudgeX').onclick=()=>{closed=true;try{localStorage.setItem('nudgeClosed','1')}catch(e){}nudge()};
-addEventListener('scroll',nudge,{passive:true});
 /* The strip above the footer, spelled out with the products. Redrawn only when the width changes. */
 let stripWidth=0;
 function dissolve(){const c=$('dissolve');stripWidth=c.clientWidth;drawDissolve(c,P.flatMap(p=>[p.name,p.kind]))}
@@ -214,7 +177,6 @@ function setSearch(on){
     hint(on);
     showFeature(!on);
     fold(document.querySelector('#products .bar'),!on,'flex');
-    nudge();
   }
 }
 document.querySelectorAll('a[href="#top"]').forEach(a=>a.addEventListener('click',()=>{if(header.classList.contains('searching'))closeSearch()}));
@@ -231,8 +193,6 @@ function welcome(){
     if(seen)return;
     try{localStorage.setItem('welcomed','1')}catch(e){return}
   }
-  /* The "Picked by a person" card says the same thing, so it stays away for now. */
-  met=true;nudge();
   $('welcome').showModal();
   $('welcomeGo').focus({focusVisible:false});
 }
