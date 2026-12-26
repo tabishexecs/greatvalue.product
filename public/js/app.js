@@ -60,6 +60,11 @@ $('feature').onclick=e=>{if(e.target.closest('.ph,article')&&!e.target.closest('
 /* Specifications aren't in the database yet. Until they are, these rows show where they will go.
    When they arrive, the API can send specs as [["Weight","1.2 kg"],...] and they replace the placeholders. */
 const SPEC_ROWS=['Dimensions','Weight','Material','Warranty'];
+/* Opens a window over the page, noting how wide the scrollbar is before it goes away (see --bar in site.css). */
+function openWindow(d){
+  document.documentElement.style.setProperty('--bar',innerWidth-document.documentElement.clientWidth+'px');
+  d.showModal();
+}
 function openProduct(p){
   if(!p)return;
   const specs=Array.isArray(p.specs)&&p.specs.length?p.specs:SPEC_ROWS.map(k=>[k,'—']);
@@ -70,7 +75,7 @@ function openProduct(p){
 <dl class="specs">${specs.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${creditHTML(p.credit)}`;
   swipeSpecs();
   $('detailBody').parentElement.scrollTop=0;
-  $('detail').showModal();
+  openWindow($('detail'));
   clipWhy();
   /* Focus goes to the window, not its close button: some phone browsers would draw the keyboard ring around the button. */
   $('detailBody').parentElement.focus();
@@ -108,7 +113,8 @@ const NOPE="Sign-up isn't connected yet, so your email wasn't saved.";
 $('form').onsubmit=e=>{e.preventDefault();$('msg').textContent=NOPE};
 /* The strip above the footer, spelled out with the products. Redrawn only when the width changes. */
 let stripWidth=0;
-function dissolve(){const c=$('dissolve');stripWidth=c.clientWidth;drawDissolve(c,P.flatMap(p=>[p.name,p.kind]))}
+function dissolve(){const c=$('dissolve');stripWidth=c.clientWidth;drawDissolve(c,spelled())}
+const spelled=()=>P.flatMap(p=>[p.name,p.kind]);
 addEventListener('resize',()=>{if($('dissolve').clientWidth!==stripWidth)dissolve()});
 const navLinks=[...document.querySelectorAll('header nav a')];
 function mark(){
@@ -193,15 +199,16 @@ function welcome(){
     if(seen)return;
     try{localStorage.setItem('welcomed','1')}catch(e){return}
   }
-  $('welcome').showModal();
-  $('welcomeGo').focus({focusVisible:false});
+  openWindow($('welcome'));
+  $('welcomeGo').focus({focusVisible:false,preventScroll:true});
+  $('welcome').scrollTop=0;
+  drawVeil();
 }
+const drawVeil=()=>drawDissolve($('welcomeVeil'),spelled(),true);
+addEventListener('resize',()=>{if($('welcome').open)drawVeil()});
 $('welcomeX').onclick=$('welcomeGo').onclick=()=>$('welcome').close();
-/* A click on the dimmed area outside the window closes it too. */
-$('welcome').onclick=e=>{
-  const r=$('welcome').getBoundingClientRect();
-  if(e.target===$('welcome')&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))$('welcome').close();
-};
+/* A click outside the window closes it too. */
+$('welcome').onclick=e=>{if(!e.target.closest('.welcome'))$('welcome').close()};
 async function start(){
   /* Usually the server has already drawn the products into the page. The browser takes them from
      there, notes what is on screen, and redraws only what differs (for example on #browse). */

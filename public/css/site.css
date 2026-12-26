@@ -49,16 +49,25 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 }
 dialog{margin:auto;border:0;border-radius:16px;padding:16px;width:min(440px,calc(100vw - 32px));max-height:calc(100dvh - 32px);background:var(--fill);color:var(--ink)}
 dialog::backdrop{background:#0006}
-/* Welcome: the first-visit window. */
-#welcome{padding:24px;width:min(456px,calc(100vw - 32px))}
-.welcome{display:flex;flex-direction:column;gap:8px;text-align:center}
+/* The page behind an open window doesn't scroll. The overlay also covers the scrollbar's room, and the same room (--bar, measured
+   by openWindow() in app.js) is kept inside the page instead, so it doesn't shift sideways. */
+html:has(dialog[open]){overflow:hidden;scrollbar-gutter:auto}
+html:has(dialog[open]) body{padding-right:var(--bar,0px)}
+/* Welcome: the first-visit window. The dialog fills the screen and holds both the overlay (a canvas) and the window itself. */
+#welcome{width:100%;height:100%;max-width:none;max-height:none;padding:16px;border-radius:0;background:none;overflow-y:auto}
+#welcome[open]{display:flex}
+/* Hides the page completely: above the overlay's edge there is only the page colour (--bg). */
+#welcome::backdrop{background:#f2f2f2}
+#welcomeVeil{position:fixed;inset:0;width:100%;height:100%}
+.welcome{position:relative;margin:auto;width:min(456px,100%);padding:24px;border-radius:16px;background:var(--fill);display:flex;flex-direction:column;gap:8px;text-align:center}
 .welcome .thumbs{margin-bottom:16px}
 .welcome h2{font-size:24px;line-height:32px;letter-spacing:-.02em}
 .welcome h2+p{margin-bottom:8px}
 .welcome .send{margin-top:8px;background:var(--ink);color:#fff;border-radius:999px;padding:12px;font-weight:450}
 .welcome .x{position:absolute;z-index:1;top:24px;right:24px;width:32px;height:32px;border-radius:50%;background:var(--fill);box-shadow:0 2px 8px rgba(0,0,0,.14);display:grid;place-items:center;padding:0}
 .welcome .x svg{width:16px;height:16px}
-@media (prefers-reduced-motion:no-preference){#welcome[open]{animation:welcomeIn .35s cubic-bezier(.2,.8,.2,1)}#welcome[open]::backdrop{animation:fadeIn .35s ease}}
+/* Only the window comes in with a movement; the overlay is there at once. */
+@media (prefers-reduced-motion:no-preference){#welcome[open] .welcome{animation:welcomeIn .35s cubic-bezier(.2,.8,.2,1)}}
 @keyframes welcomeIn{from{opacity:0;transform:translateY(12px)}}
 @keyframes fadeIn{from{opacity:0}}
 .feature{padding-top:32px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:16px;padding-bottom:80px}
