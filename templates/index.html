@@ -21,6 +21,18 @@
     <a class="brand" href="#top" aria-label="GreatValue.Products home"><img src="/images/logo.svg" alt="" width="41" height="24"></a>
     <nav aria-label="Main"><a href="#top" aria-current="page">Discover</a><a href="#browse">Catalogue</a><a href="#subscribe">Newsletter</a></nav>
     <div class="actions">
+      <!-- The sponsor: its logo, and a card about it that opens on hover or keyboard focus. -->
+      <div class="sponsor" id="sponsor">
+        <a href="https://playthrough.me/" target="_blank" rel="sponsored noopener" aria-label="Playthrough, sponsor (opens in a new tab)"><img src="/images/playthrough.png" alt="" width="26" height="26"></a>
+        <div class="ad"><div>
+          <div class="about">
+            <div class="who"><img src="/images/playthrough.png" alt="" width="20" height="20"><strong>Playthrough</strong><span class="mute">Sponsored</span></div>
+            <p class="mute">Your Steam library, laid out like a CV: the games, the hours and the dates you beat them.</p>
+            <a class="visit" href="https://playthrough.me/" target="_blank" rel="sponsored noopener" aria-label="Go to playthrough.me (opens in a new tab)">Go to playthrough.me<svg viewBox="0 0 24 24"><path d="M7 17 17 7m0 0H7m10 0v10"/></svg></a>
+          </div>
+        </div></div>
+      </div>
+      <button type="button" class="plus" id="openSponsor" aria-label="Become a sponsor"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
       <button id="openSearch" aria-label="Search products"><svg viewBox="0 0 24 24"><path d="m21 21-4.35-4.35M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z"/></svg></button>
     </div>
   </div>
@@ -35,7 +47,7 @@
   <button type="button" class="x" id="welcomeX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   <div class="thumbs" aria-hidden="true"><!--@thumbs--></div>
   <h2 id="welcomeTitle">Curated products with great value</h2>
-  <p class="mute" id="welcomeLead">Every product here is picked because it gives great value for what it costs. No product is ever sponsored.</p>
+  <p class="mute" id="welcomeLead">Every product here is picked because it gives great value for what it costs.</p>
   <button type="button" class="send" id="welcomeGo">Start browsing</button>
 </div></dialog>
 <!-- Product details: opens when a product card is clicked. Filled in by openProduct() in js/app.js. -->
