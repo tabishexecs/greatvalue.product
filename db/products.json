@@ -240,5 +240,30 @@
       ["Ear tips", "Five sizes, XXS to L"]
     ],
     "specs_source": "https://www.apple.com/in/airpods-pro/specs/"
+  },
+  {
+    "slug": "iphone-16",
+    "name": "iPhone 16",
+    "brand": "Apple",
+    "note": "Compact phone with a great camera",
+    "kind": "Smartphone",
+    "category": "Everyday",
+    "price_inr": 89900,
+    "why": "A compact iPhone with a great camera and all-day battery life.",
+    "image": "https://icmpxvtmfldulkaw.public.blob.vercel-storage.com/products/iphone-16-black.webp",
+    "url": "https://www.apple.com/in/shop/buy-iphone/iphone-16/6.1%22-display-128gb-black",
+    "image_inset": true,
+    "featured": false,
+    "position": 26,
+    "specs": [
+      ["Chip", "A18, 6-core CPU, 5-core GPU"],
+      ["Display", "6.1 in OLED, 2556 × 1179, up to 2,000 nits outdoors"],
+      ["Storage", "128 GB"],
+      ["Cameras", "48 MP main, 12 MP ultra wide, 12 MP front"],
+      ["Battery life", "Up to 22 hours video playback"],
+      ["Water resistance", "IP68"],
+      ["Weight", "170 g"]
+    ],
+    "specs_source": "https://www.apple.com/in/iphone-16/specs/"
   }
 ]
