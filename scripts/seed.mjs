@@ -41,10 +41,11 @@ const checkedSpecs = p => (p.specs_source && Array.isArray(p.specs) ? JSON.strin
 let added = 0;
 for (const p of missing) {
   const rows = await sql`
-    INSERT INTO products (slug, name, brand, note, kind, category, price_inr, why, image, url, image_inset, featured, position, specs, specs_source)
+    INSERT INTO products (slug, name, brand, note, kind, category, price_inr, why, image, url, image_inset, featured, position, specs, specs_source, image_credit)
     VALUES (${p.slug}, ${p.name}, ${p.brand ?? null}, ${p.note}, ${p.kind}, ${p.category}, ${p.price_inr}, ${p.why},
             ${p.image}, ${p.url}, ${p.image_inset}, ${p.featured && !has_featured}, ${p.position},
-            ${checkedSpecs(p)}::jsonb, ${checkedSpecs(p) ? p.specs_source : null})
+            ${checkedSpecs(p)}::jsonb, ${checkedSpecs(p) ? p.specs_source : null},
+            ${p.image_credit ? JSON.stringify(p.image_credit) : null}::jsonb)
     ON CONFLICT (slug) DO NOTHING
     RETURNING slug`;
   added += rows.length;

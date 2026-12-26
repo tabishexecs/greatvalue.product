@@ -1,4 +1,4 @@
-import {esc,link,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,catsHTML,brandsHTML,thumbsHTML} from './render.js';
+import {esc,link,isAmazon,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,catsHTML,brandsHTML,thumbsHTML} from './render.js';
 const $=id=>document.getElementById(id);
 /* Products arrive inside the page (see lib/page.js), or else from /api/products (see api/products.js). */
 let P=[],f=null,tabs=['All'],loaded=false;
@@ -63,8 +63,8 @@ function openProduct(p){
   $('detailBody').innerHTML=`<div class="sum">
 <div class="ph${p.inset?' inset':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}</div>
 <div class="what"><div class="name"><h2 id="detailTitle">${esc(p.name)}</h2><p class="mute">${esc(p.why||p.note||'')}</p></div>
-<div class="buy">${p.url?`<a class="shop" ${link(p)}>Buy ${ARROW}</a>`:`<span class="shop" aria-disabled="true">Buy ${ARROW}</span>`}</div></div></div>
-<dl class="specs">${specs.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+<div class="buy">${p.url?`<a class="shop" ${link(p)}>${isAmazon(p.url)?'Buy on Amazon':'Buy'} ${ARROW}</a>${isAmazon(p.url)?`<p class="small mute">${DISCLOSURE}</p>`:''}`:`<span class="shop" aria-disabled="true">Buy ${ARROW}</span>`}</div></div></div>
+<dl class="specs">${specs.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${creditHTML(p.credit)}`;
   $('detailBody').parentElement.scrollTop=0;
   $('detail').showModal();
   $('detailX').focus({focusVisible:false});
