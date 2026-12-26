@@ -26,6 +26,9 @@ ALTER TABLE products ADD COLUMN IF NOT EXISTS specs_source text;   -- the page t
 -- The maker, e.g. "Casio". Shown on the card above the name and price.
 ALTER TABLE products ADD COLUMN IF NOT EXISTS brand text;
 
+-- Credit for photos under a Creative Commons licence, shown in the product details window; see README.md.
+ALTER TABLE products ADD COLUMN IF NOT EXISTS image_credit jsonb;
+
 -- Every product needs a shop link starting with http:// or https://.
 -- NOT VALID: products added before this rule are let through until they are next edited.
 -- Once every product has a link, run: ALTER TABLE products VALIDATE CONSTRAINT products_url_required;
