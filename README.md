@@ -30,7 +30,7 @@ Open the database from Vercel: **Storage → greatvalue-db → Open in Neon → 
 | Column | What it is |
 | --- | --- |
 | `slug` | Short unique id, e.g. `lamy-safari` |
-| `name`, `kind`, `category` | Name, type (e.g. "Fountain pen"), and tab (Desk, Kitchen, Carry, or a new one) |
+| `name`, `kind`, `category` | Name, type (e.g. "Fountain pen"), and tab. Tabs say what the product is for: Work, Listen, Play, Everyday, or a new one. For more than one tab, separate them with commas: `Work, Everyday` |
 | `brand` | The maker, e.g. "Casio". Shown on the card above the name and price |
 | `note` | One short line, shown in the details window when there is no `why` |
 | `why` | Longer text, shown when the product is featured |

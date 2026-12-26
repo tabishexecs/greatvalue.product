@@ -5,7 +5,7 @@ CREATE TABLE IF NOT EXISTS products (
   name         text        NOT NULL,
   note         text,                                     -- one short line for the card (~30 characters)
   kind         text        NOT NULL,                     -- e.g. "Laptop"
-  category     text        NOT NULL,                     -- becomes a tab: Desk, Kitchen, Carry...
+  category     text        NOT NULL,                     -- its tabs, separated by commas: Work, Everyday
   price_inr    integer     NOT NULL CHECK (price_inr >= 0),
   why          text,                                     -- longer text, shown on the featured pick
   image        text,                                     -- photo address from Vercel Blob
