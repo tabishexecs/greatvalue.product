@@ -17,13 +17,13 @@ export const price=p=>isAmazon(p.url)?`<a class="price" ${link(p)} aria-label="S
 /* Photographer, licence and changes, for photos under a Creative Commons licence, which require it. */
 export const creditHTML=c=>{if(!c||!c.author)return '';const a=(u,t)=>u?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`:esc(t);return `<p class="credit mute">Photo: ${a(c.source,c.author)}${c.license?', '+a(c.license_url,c.license):''}${c.changes?', '+esc(c.changes):''}</p>`};
 export const go=p=>p.url?`<a class="go" ${link(p)} aria-label="View ${esc(p.name)} ${isAmazon(p.url)?'on Amazon':'at shop'} (opens in a new tab)">${ARROW}</a>`:`<span class="go" aria-hidden="true">${ARROW}</span>`;
-/* A database row (see api/products.js) as the page uses it. */
-export const fromApi=r=>({slug:r.slug,specs:r.specs,name:r.name,brand:r.brand,note:r.note,kind:r.kind,cat:r.category,price:isAmazon(r.url)?null:r.price_inr,why:r.why,img:r.image,credit:r.image_credit,url:r.url,inset:r.image_inset,featured:r.featured});
+/* A database row (see api/products.js) as the page uses it. A product can be under several tabs: its category lists them, separated by commas. */
+export const fromApi=r=>({slug:r.slug,specs:r.specs,name:r.name,brand:r.brand,note:r.note,kind:r.kind,cats:r.category.split(',').map(c=>c.trim()).filter(Boolean),price:isAmazon(r.url)?null:r.price_inr,why:r.why,img:r.image,credit:r.image_credit,url:r.url,inset:r.image_inset,featured:r.featured});
 /* The featured pick is the one marked featured, or the first product if none is. */
 export const featuredOf=P=>P.find(p=>p.featured)||P[0]||null;
-export const tabsOf=P=>['All',...new Set(P.map(p=>p.cat))];
+export const tabsOf=P=>['All',...new Set(P.flatMap(p=>p.cats))];
 /* On the home page with nothing chosen, the featured pick is shown above the grid, so it's left out of it. */
-export const visible=(P,f,{cat='All',q='',browsing=false}={})=>P.filter(p=>!(browsing&&p===f)&&(cat==='All'||p.cat===cat)&&[p.name,p.kind,p.brand||''].join(' ').toLowerCase().includes(q));
+export const visible=(P,f,{cat='All',q='',browsing=false}={})=>P.filter(p=>!(browsing&&p===f)&&(cat==='All'||p.cats.includes(cat))&&[p.name,p.kind,p.brand||''].join(' ').toLowerCase().includes(q));
 /* Marks the featured pick: Untitled UI check-verified-02, with the badge in a gold gradient and the tick in white. */
 const SEAL='<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="seal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9a659"/><stop offset="1" stop-color="#7d5c22"/></linearGradient></defs><path fill="url(#seal)" stroke="none" d="M17.901 4.999a2.03 2.03 0 0 0 1.1 1.1l1.744.723a2.033 2.033 0 0 1 1.1 2.656l-.722 1.744a2.03 2.03 0 0 0 0 1.556l.722 1.744a2.033 2.033 0 0 1-1.1 2.656L19 17.901A2.033 2.033 0 0 0 17.9 19l-.723 1.745a2.032 2.032 0 0 1-2.656 1.1l-1.744-.722a2.032 2.032 0 0 0-1.555 0l-1.745.723a2.033 2.033 0 0 1-2.654-1.1L6.1 19.001A2.033 2.033 0 0 0 5 17.9l-1.744-.723a2.033 2.033 0 0 1-1.1-2.654l.721-1.744a2.033 2.033 0 0 0 0-1.556l-.722-1.746a2.033 2.033 0 0 1 1.1-2.657L5 6.098A2.03 2.03 0 0 0 6.1 5l.723-1.745a2.033 2.033 0 0 1 2.656-1.1l1.744.722a2.033 2.033 0 0 0 1.555-.001l1.746-.72a2.032 2.032 0 0 1 2.655 1.1l.723 1.746v-.003Z"/><path stroke="#fff" d="m9 12 2 2 4.5-4.5"/></svg>';
 export const featureHTML=f=>f?`${ph(f)}<article><p class="small pick">${SEAL}Pick of the Month</p><div class="title"><h2><button type="button" class="open" aria-haspopup="dialog">${esc(f.name)}</button></h2>${go(f)}</div><p class="mute">${esc(f.why)}</p>
