@@ -1,4 +1,5 @@
-import {esc,link,isAmazon,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,catsHTML,brandsHTML,thumbsHTML} from './render.js';
+import {esc,link,isAmazon,DISCLOSURE,creditHTML,ARROW,fromApi,featuredOf,tabsOf,visible,featureHTML,tabsHTML,cardsHTML,thumbsHTML} from './render.js';
+import {drawDissolve} from './dissolve.js';
 const $=id=>document.getElementById(id);
 /* Products arrive inside the page (see lib/page.js), or else from /api/products (see api/products.js). */
 let P=[],f=null,tabs=['All'],loaded=false;
@@ -10,7 +11,7 @@ function showProducts(list){
   P=list;loaded=true;
   f=featuredOf(P);
   tabs=tabsOf(P);
-  put($('footCats'),catsHTML(tabs));put($('footBrands'),brandsHTML(P));
+  dissolve();
   const thumbs=thumbsHTML(P);
   document.querySelectorAll('.thumbs').forEach(t=>put(t,thumbs));
   put($('feature'),featureHTML(f));
@@ -54,6 +55,8 @@ function draw(){
 }
 /* A click anywhere on a card opens its details. The arrow still goes straight to the shop. */
 $('grid').onclick=e=>{const b=e.target.closest('.open');if(b)openProduct(P[b.dataset.i])};
+/* So does a click on the featured pick's photo or text, except on a link, or when the click ends a text selection. */
+$('feature').onclick=e=>{if(e.target.closest('.ph,article')&&!e.target.closest('a')&&getSelection().isCollapsed)openProduct(f)};
 /* Specifications aren't in the database yet. Until they are, these rows show where they will go.
    When they arrive, the API can send specs as [["Weight","1.2 kg"],...] and they replace the placeholders. */
 const SPEC_ROWS=['Dimensions','Weight','Material','Warranty'];
@@ -62,13 +65,39 @@ function openProduct(p){
   const specs=Array.isArray(p.specs)&&p.specs.length?p.specs:SPEC_ROWS.map(k=>[k,'—']);
   $('detailBody').innerHTML=`<div class="sum">
 <div class="ph${p.inset?' inset':''}">${p.img?`<img src="${esc(p.img)}" alt="${esc(p.name)}">`:''}</div>
-<div class="what"><div class="name"><h2 id="detailTitle">${esc(p.name)}</h2><p class="mute">${esc(p.why||p.note||'')}</p></div>
+<div class="what"><div class="name"><h2 id="detailTitle">${esc(p.name)}</h2><p class="mute" id="detailWhy">${esc(p.why||p.note||'')}</p></div>
 <div class="buy">${p.url?`<a class="shop" ${link(p)}>${isAmazon(p.url)?'Buy on Amazon':'Buy'} ${ARROW}</a>${isAmazon(p.url)?`<p class="small mute">${DISCLOSURE}</p>`:''}`:`<span class="shop" aria-disabled="true">Buy ${ARROW}</span>`}</div></div></div>
 <dl class="specs">${specs.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${creditHTML(p.credit)}`;
+  swipeSpecs();
   $('detailBody').parentElement.scrollTop=0;
   $('detail').showModal();
-  $('detailX').focus({focusVisible:false});
+  clipWhy();
+  /* Focus goes to the window, not its close button: some phone browsers would draw the keyboard ring around the button. */
+  $('detailBody').parentElement.focus();
 }
+/* On phones the specs are a row of cards to swipe. A tap on a card that is partly out of view brings it in. */
+function swipeSpecs(){
+  const row=$('detailBody').querySelector('.specs'),cards=[...row.children];
+  row.onclick=e=>{
+    const c=e.target.closest('.specs>div');
+    if(c&&row.scrollWidth>row.clientWidth)row.scrollTo({left:c.offsetLeft-cards[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  };
+}
+/* On phones a long description is cut to two lines (site.css). Only then does it act as a button that shows the rest and folds it again. */
+function clipWhy(){
+  const d=$('detailWhy');
+  if(!d||d.classList.contains('full'))return;
+  if(d.scrollHeight>d.clientHeight+1){d.setAttribute('role','button');d.tabIndex=0;d.setAttribute('aria-expanded','false')}
+  else ['role','tabindex','aria-expanded'].forEach(a=>d.removeAttribute(a));
+}
+function toggleWhy(e){
+  const d=e.target.closest('#detailWhy[role=button]');
+  if(d)d.setAttribute('aria-expanded',d.classList.toggle('full'));
+  return !!d;
+}
+$('detailBody').onclick=toggleWhy;
+$('detailBody').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&toggleWhy(e))e.preventDefault()};
+addEventListener('resize',clipWhy);
 $('detailX').onclick=()=>$('detail').close();
 /* A click on the dimmed area outside the window closes it too. */
 $('detail').onclick=e=>{if(e.target===$('detail'))$('detail').close()};
@@ -99,7 +128,9 @@ function nudge(){
   if(!el||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const ease={duration:450,easing:'cubic-bezier(.2,.8,.2,1)'};
   if(!prev){
-    moves.push(el.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{...ease,delay:greeted?0:1000,fill:'backwards'}));
+    /* On phones it is a bottom sheet, so it slides all the way up from the edge. */
+    const from=matchMedia('(max-width:520px)').matches?{transform:'translateY(100%)'}:{opacity:0,transform:'translateY(12px)'};
+    moves.push(el.animate([from,{opacity:1,transform:'none'}],{...ease,delay:greeted?0:1000,fill:'backwards'}));
   }else{
     const size=el.animate([{height:from+'px'},{height:el.offsetHeight+'px'}],ease);
     el.style.overflow='hidden';
@@ -112,31 +143,16 @@ function nudge(){
 $('humanX').onclick=()=>{met=true;nudge()};
 $('nudgeX').onclick=()=>{closed=true;try{localStorage.setItem('nudgeClosed','1')}catch(e){}nudge()};
 addEventListener('scroll',nudge,{passive:true});
-$('subscribe').addEventListener('click',e=>{const a=e.target.closest('a[data-cat],a[data-q]');if(!a)return;e.preventDefault();cat=a.dataset.cat||'All';$('q').value=a.dataset.q||'';setSearch(!!a.dataset.q);if(a.dataset.cat){const c=cat;openPage('browse');cat=c;draw()}else{draw();$('products').scrollIntoView()}});
+/* The strip above the footer, spelled out with the products. Redrawn only when the width changes. */
+let stripWidth=0;
+function dissolve(){const c=$('dissolve');stripWidth=c.clientWidth;drawDissolve(c,P.flatMap(p=>[p.name,p.kind]))}
+addEventListener('resize',()=>{if($('dissolve').clientWidth!==stripWidth)dissolve()});
 const navLinks=[...document.querySelectorAll('header nav a')];
 function mark(){
   const sub=$('subscribe').getBoundingClientRect().top<innerHeight*.75;
   const i=sub?2:page==='browse'?1:0;
-  if(navLinks[i].hasAttribute('aria-current'))return;
   navLinks.forEach((a,n)=>n===i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-  slide(!settled);
 }
-/* The white pill slides and resizes to the current tab. "instant" places it without motion:
-   on load, and when the layout changes (resize, font swap), so it never drifts into place on its own. */
-const nav=document.querySelector('header nav'),thumb=nav.querySelector('.thumb');
-function slide(instant){
-  const a=navLinks.find(a=>a.hasAttribute('aria-current'));
-  if(!a)return;
-  if(instant)thumb.style.transition='none';
-  thumb.style.width=a.offsetWidth+'px';
-  thumb.style.transform=`translateX(${a.offsetLeft}px)`;
-  if(instant){thumb.offsetWidth;thumb.style.transition=''}
-}
-/* Changes while the page is still starting up (say, opening #browse directly) place the pill without motion too. */
-let settled=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{settled=true}));
-slide(true);nav.classList.add('slide');
-addEventListener('resize',()=>slide(true));
-document.fonts.ready.then(()=>slide(true));
 addEventListener('scroll',mark,{passive:true});
 const header=document.querySelector('header');
 /* Hides the header on the way down and shows it on the way up. A turn counts only after 8px, so a shaky finger doesn't
