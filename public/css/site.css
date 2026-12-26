@@ -179,6 +179,11 @@ a.price img{display:inline-block;width:16px;height:16px;margin:-2px 0 -4px 1px;v
 .foot .mute{color:#555}
 @media (max-width:760px){.dissolve{height:224px}}
 .sign{max-width:380px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+/* The logo drifts slowly up and down. Only the picture moves, so the link stays put under the mouse. */
+.sign .float{margin-bottom:8px}
+.sign .float img{display:block}
+@media (prefers-reduced-motion:no-preference){.sign .float img{animation:float 2.5s ease-in-out infinite alternate}}
+@keyframes float{from{transform:translateY(4px)}to{transform:translateY(-8px)}}
 .sign .pill{align-self:stretch;margin-top:8px}
 .sign p:empty{display:none}
 .pill{display:flex;align-items:center;gap:8px;background:var(--fill);border-radius:999px;padding:4px 4px 4px 16px}
